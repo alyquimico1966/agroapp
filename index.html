@@ -1,74 +1,3 @@
-function carregar() {
-  const culturaEl = document.getElementById('cultura');
-  const listaEl = document.getElementById('lista');
-  if (!culturaEl || !listaEl) return;
-
-  const cultura = culturaEl.value;
-  listaEl.innerHTML = '';
-
-  const baseDoencas = typeof doencas === 'object' && doencas !== null ? doencas : {
-    'Uva': ['Míldio', 'Oídio', 'Antracnose', 'Podridão-da-uva-madura'],
-    'Cacau': ['Vassoura-de-bruxa', 'Podridão-parda', 'Monilíase'],
-    'Banana': ['Sigatoka-negra', 'Sigatoka-amarela', 'Mal-do-panamá'],
-    'Café': ['Ferrugem', 'Cercosporiose', 'Bicho-mineiro'],
-    'Tomate': ['Requeima', 'Pinta-preta', 'Murcha-bacteriana'],
-    'Milho': ['Ferrugem-comum', 'Cercosporiose', 'Mancha-branca'],
-    'Soja': ['Ferrugem-asiática', 'Mancha-alvo', 'Antracnose'],
-    'Feijão': ['Antracnose', 'Mancha-angular', 'Murcha-de-fusário'],
-    'Morango': ['Mofo-cinzento', 'Oídio', 'Antracnose'],
-    'Citros': ['Pinta-preta', 'Gomose', 'Cancro-cítrico'],
-    'Mandioca': ['Bacteriose', 'Podridão-radicular', 'Antracnose'],
-    'Pimenta-do-reino': ['Fusariose', 'Antracnose', 'Mancha-de-cercospora'],
-    'Ornamentais / Flores': ['Oídio', 'Ferrugem', 'Mofo-cinzento'],
-    'Qualquer Cultura': ['Tombamento / Damping-off', 'Podridão-de-raízes', 'Mancha-foliar']
-  };
-
-  const basePragas = Array.isArray(pragasLista) ? pragasLista : [
-    'Pulgão', 'Mosca-branca', 'Ácaro', 'Cochonilha', 'Lagarta', 'Tripes', 'Broca'
-  ];
-
-  const itens = aba === 'doenca'
-    ? (baseDoencas[cultura] || baseDoencas['Qualquer Cultura'] || [])
-    : basePragas;
-
-  itens.forEach(item => {
-    const opt = document.createElement('option');
-    opt.value = item;
-    opt.textContent = item;
-    listaEl.appendChild(opt);
-  });
-}
-
-if (typeof diagnosticar !== 'function') {
-  function diagnosticar() {
-    alert('Função diagnosticar() ainda não adicionada ao index.html.');
-  }
-}
-
-if (typeof calcular !== 'function') {
-  function calcular() {
-    alert('Função calcular() ainda não adicionada ao index.html.');
-  }
-}
-
-if (typeof limparHist !== 'function') {
-  function limparHist() {
-    alert('Função limparHist() ainda não adicionada ao index.html.');
-  }
-}
-
-if (typeof toggleInstalar !== 'function') {
-  function toggleInstalar() {
-    const dica = document.getElementById('dicaInstalar');
-    if (dica) {
-      dica.style.display = dica.style.display === 'block' ? 'none' : 'block';
-    }
-  }
-}
-
-window.addEventListener('DOMContentLoaded', () => {
-  carregar();
-});
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -223,7 +152,78 @@ function mudarAba(t) {
   document.getElementById('btnPraga').className = t === 'praga' ? 'active' : '';
   document.getElementById('labelLista').textContent = t === 'doenca' ? '🦠 Doença' : '🐛 Praga';
   carregar();
+}function carregar() {
+  const culturaEl = document.getElementById('cultura');
+  const listaEl = document.getElementById('lista');
+  if (!culturaEl || !listaEl) return;
+
+  const cultura = culturaEl.value;
+  listaEl.innerHTML = '';
+
+  const baseDoencas = typeof doencas === 'object' && doencas !== null ? doencas : {
+    'Uva': ['Míldio', 'Oídio', 'Antracnose', 'Podridão-da-uva-madura'],
+    'Cacau': ['Vassoura-de-bruxa', 'Podridão-parda', 'Monilíase'],
+    'Banana': ['Sigatoka-negra', 'Sigatoka-amarela', 'Mal-do-panamá'],
+    'Café': ['Ferrugem', 'Cercosporiose', 'Bicho-mineiro'],
+    'Tomate': ['Requeima', 'Pinta-preta', 'Murcha-bacteriana'],
+    'Milho': ['Ferrugem-comum', 'Cercosporiose', 'Mancha-branca'],
+    'Soja': ['Ferrugem-asiática', 'Mancha-alvo', 'Antracnose'],
+    'Feijão': ['Antracnose', 'Mancha-angular', 'Murcha-de-fusário'],
+    'Morango': ['Mofo-cinzento', 'Oídio', 'Antracnose'],
+    'Citros': ['Pinta-preta', 'Gomose', 'Cancro-cítrico'],
+    'Mandioca': ['Bacteriose', 'Podridão-radicular', 'Antracnose'],
+    'Pimenta-do-reino': ['Fusariose', 'Antracnose', 'Mancha-de-cercospora'],
+    'Ornamentais / Flores': ['Oídio', 'Ferrugem', 'Mofo-cinzento'],
+    'Qualquer Cultura': ['Tombamento / Damping-off', 'Podridão-de-raízes', 'Mancha-foliar']
+  };
+
+  const basePragas = Array.isArray(pragasLista) ? pragasLista : [
+    'Pulgão', 'Mosca-branca', 'Ácaro', 'Cochonilha', 'Lagarta', 'Tripes', 'Broca'
+  ];
+
+  const itens = aba === 'doenca'
+    ? (baseDoencas[cultura] || baseDoencas['Qualquer Cultura'] || [])
+    : basePragas;
+
+  itens.forEach(item => {
+    const opt = document.createElement('option');
+    opt.value = item;
+    opt.textContent = item;
+    listaEl.appendChild(opt);
+  });
 }
+
+if (typeof diagnosticar !== 'function') {
+  function diagnosticar() {
+    alert('Função diagnosticar() ainda não adicionada ao index.html.');
+  }
+}
+
+if (typeof calcular !== 'function') {
+  function calcular() {
+    alert('Função calcular() ainda não adicionada ao index.html.');
+  }
+}
+
+if (typeof limparHist !== 'function') {
+  function limparHist() {
+    alert('Função limparHist() ainda não adicionada ao index.html.');
+  }
+}
+
+if (typeof toggleInstalar !== 'function') {
+  function toggleInstalar() {
+    const dica = document.getElementById('dicaInstalar');
+    if (dica) {
+      dica.style.display = dica.style.display === 'block' ? 'none' : 'block';
+    }
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  carregar();
+});
+  
 
 const doencas = {
   'Cacau': ['Vassoura-de-bruxa','Podridão Parda','Monilíase','Antracnose','Roseliniose','Ceratocystis','Lasiodiplodia','Cercospora','Pestalotiopsis','Phomopsis','Podridão do Fruto','Cancro do Tronco','Podridão de Raiz','Mosaico Viral','Fumagina','Mancha de Alga','Deficiência'],
