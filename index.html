@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroApp - Todas Culturas</title>
+<meta name="theme-color" content="#2e7d32">
+<style>
+body{font-family:Arial,sans-serif;background:#e8f5e9;margin:0;padding:12px;color:#1b1b1b}
+h1{text-align:center;color:#2e7d32;font-size:21px;margin-bottom:4px}
+.sub{text-align:center;margin-top:0;color:#444}
+.card{background:#fff;padding:15px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px #0002}
+label{font-weight:bold;display:block;margin-top:10px}
+select,input,textarea{width:100%;padding:11px;margin-top:5px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;font-family:inherit}
+button{background:#2e7d32;color:#fff;border:none;padding:13px;width:100%;border-radius:10px;font-size:16px;margin-top:12px;cursor:pointer}
+button.sec{background:#1565c0}
+button.orange{background:#ef6c00}
+img.preview{max-width:100%;max-height:260px;object-fit:contain;border-radius:10px;margin-top:10px}
+.tratamento{background:#fff3e0;padding:12px;border-radius:10px;margin-top:10px}
+.alerta{color:#c62828;font-weight:bold}
+.calc{background:#e3f2fd;padding:12px;border-radius:10px;margin-top:10px}
+.tabs{display:flex;gap:8px}
+.tabs button{flex:1}
+.active{background:#1b5e20!important}
+.hist-item{padding:6px 0;border-bottom:1px solid #eee;font-size:14px}
+.msg-feedback{margin-top:8px;color:#1b5e20;font-weight:bold;font-size:14px}
+.dica-instalar{background:#fff8e1;border-left:4px solid #ef6c00;padding:10px;border-radius:8px;margin-top:10px;font-size:14px;display:none}
+</style>
+</head>
+<body>
+<h1>🌱 AgroApp - TODOS</h1>
+<p class="sub">Doenças + Pragas • Todas as culturas • Offline</p>
+
+<div class="card">
+  <div class="tabs">
+    <button id="btnDoenca" type="button" class="active" onclick="mudarAba('doenca')">🦠 DOENÇA</button>
+    <button id="btnPraga" type="button" onclick="mudarAba('praga')">🐛 PRAGA</button>
+  </div>
+
+  <label for="fotoInput">📸 Foto</label>
+  <input id="fotoInput" type="file" accept="image/*" onchange="mostrarFoto(event)">
+  <img id="foto" class="preview" alt="Prévia da foto selecionada" style="display:none">
+
+  <label for="cultura">🌾 Cultura</label>
+  <select id="cultura" onchange="carregar()">
+    <option>Cacau</option><option>Banana</option><option>Café</option><option>Pimenta-do-reino</option>
+    <option>Tomate</option><option>Milho</option><option>Soja</option><option>Feijão</option>
+    <option>Morango</option><option>Uva</option><option>Citros</option><option>Mandioca</option>
+    <option>Ornamentais / Flores</option><option>Qualquer Cultura</option>
+  </select>
+
+  <label id="labelLista" for="lista">🦠 Doença</label>
+  <select id="lista"></select>
+
+  <label for="obs">📝 Observação</label>
+  <textarea id="obs" placeholder="Ex: depois da chuva, tem formiga junto..."></textarea>
+
+  <button type="button" onclick="diagnosticar()">🔍 DIAGNOSTICAR AGORA</button>
+</div>
+
+<div class="card calc">
+  <h3>🧪 Calculadora de Dose (Referência)</h3>
+  <label for="litros">Volume de calda (litros)</label>
+  <input type="number" id="litros" value="1" min="0.5" step="0.5">
+  <label for="produtoCalc">Insumo</label>
+  <select id="produtoCalc">
+    <option value="neem">Neem</option>
+    <option value="cobre">Cobre / Bordalesa</option>
+    <option value="enxofre">Enxofre</option>
+    <option value="fosfito">Fosfito</option>
+    <option value="tricho">Trichoderma</option>
+    <option value="bt">Bt</option>
+    <option value="sabonete">Sabão de Potássio</option>
+  </select>
+  <button type="button" class="sec" onclick="calcular()">CALCULAR</button>
+  <div id="calcResult" style="margin-top:10px;font-weight:bold"></div>
+</div>
+
+<div id="resultado"></div>
+
+<div class="card">
+  <h3>📚 Histórico</h3>
+  <div id="historico"></div>
+  <div id="histFeedback" class="msg-feedback"></div>
+  <button type="button" onclick="limparHist()" style="background:#c62828">Limpar</button>
+</div>
+
+<button type="button" class="orange" onclick="toggleInstalar()">📱 COMO INSTALAR COMO APP</button>
+<div id="dicaInstalar" class="dica-instalar">
+  No Chrome (Android/Desktop): toque nos <strong>três pontinhos (⋮)</strong> &gt; <strong>Adicionar à tela inicial</strong> &gt; <strong>Instalar</strong>.
+</div>
+
+<script>
+function criarIconeDataUrl(tamanho) {
+  const canvas = document.createElement('canvas');
+  canvas.width = tamanho;
+  canvas.height = tamanho;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#2e7d32';
+  ctx.fillRect(0, 0, tamanho, tamanho);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = `bold ${Math.round(tamanho * 0.5)}px Arial`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('🌱', tamanho / 2, tamanho / 2 + 2);
+  return canvas.toDataURL('image/png');
+}
+
+(function configurarManifest() {
+  const manifest = {
+    name: 'AgroApp - Todas Culturas',
+    short_name: 'AgroApp',
+    description: 'Consulta de doenças e pragas, calculadora de dose e histórico offline.',
+    start_url: '.',
+    display: 'standalone',
+    background_color: '#e8f5e9',
+    theme_color: '#2e7d32',
+    icons: [
+      { src: criarIconeDataUrl(192), sizes: '192x192', type: 'image/png' },
+      { src: criarIconeDataUrl(512), sizes: '512x512', type: 'image/png' }
+    ]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+  const link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = URL.createObjectURL(blob);
+  document.head.appendChild(link);
+})();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+let aba = 'doenca';
+
+function mostrarFoto(e) {
+  const file = e.target.files && e.target.files[0];
+  const f = document.getElementById('foto');
+  if (!file) {
+    f.style.display = 'none';
+    return;
+  }
+  f.src = URL.createObjectURL(file);
+  f.style.display = 'block';
+}
+
+function mudarAba(t) {
+  aba = t;
+  document.getElementById('btnDoenca').className = t === 'doenca' ? 'active' : '';
+  document.getElementById('btnPraga').className = t === 'praga' ? 'active' : '';
+  document.getElementById('labelLista').textContent = t === 'doenca' ? '🦠 Doença' : '🐛 Praga';
+  carregar();
+}
+
+const doencas = {
+  'Cacau': ['Vassoura-de-bruxa','Podridão Parda','Monilíase','Antracnose','Roseliniose','Ceratocystis','Lasiodiplodia','Cercospora','Pestalotiopsis','Phomopsis','Podridão do Fruto','Cancro do Tronco','Podridão de Raiz','Mosaico Viral','Fumagina','Mancha de Alga','Deficiência'],
+  'Banana': ['Sigatoka Negra','Sigatoka Amarela','Mal do Panamá','Moko','Podridão da Coroa','Antracnose','Cordana','Podridão do Rizoma','Bunchy Top Vírus','Mosaico Vírus','Fumagina','Deficiência K/Mg'],
+  'Café': ['Ferrugem','Cercospora / Olho Pardo','Phoma','Alternaria','Antracnose','Roseliniose','Fusarium','Nematoide','Fumagina','Mancha de Alga','Vírus do Anel','Deficiência'],
+  'Pimenta-do-reino': ['Fusariose','Phytophthora / Podridão do Pé','Antracnose','Cercospora','Fumagina','Vírus Mosaico','Nematoide','Mancha de Alga','Podridão do Fruto','Deficiência'],
+  'Tomate': ['Requeima','Pinta Preta','Mancha Bacteriana','Murcha Bacteriana','Fusarium','Oídio','Vírus Mosaico','Podridão Apical','Traça Tuta','Pulgão / Mosca-branca'],
+  'Milho': ['Ferrugem','Helmintosporiose','Mancha Branca','Cercospora','Podridão do Colmo','Lagarta-do-cartucho','Cigarrinha','Deficiência'],
+  'Soja': ['Ferrugem Asiática','Mancha Alvo','Cercospora','Oídio','Mofo Branco','Podridão de Raiz','Mosaico Vírus','Lagarta / Percevejo'],
+  'Feijão': ['Antracnose','Mancha Angular','Ferrugem','Mofo Branco','Murcha Fusarium','Alternaria','Mosaico Dourado','Vaquinha'],
+  'Morango': ['Mofo Cinzento','Antracnose','Mancha Mycosphaerella','Oídio','Podridão de Raiz','Verticílio','Ácaro Rajado','Deficiência'],
+  'Uva': ['Míldio','Oídio','Antracnose','Podridão Cinzenta','Ferrugem','Cancro Bacteriano','Vírus Enrolamento','Cochonilha'],
+  'Citros': ['Cancro Cítrico','Gomose','Mancha Preta','Verrugose','Greening / HLB','Leprose','Fumagina','Deficiência'],
+  'Mandioca': ['Bacteriose','Antracnose','Mancha Parda','Podridão de Raiz','Mosaico Vírus','Ácaro Verde','Deficiência'],
+  'Ornamentais / Flores': ['Oídio','Mancha Negra Rosa','Botrytis','Ferrugem','Pulgão / Cochonilha','Ácaro','Podridão Orquídea'],
+  'Qualquer Cultura': ['Mancha Foliar','Oídio','Ferrugem','Mofo','Murcha','Vírus','Fumagina','Deficiência']
+};
+
+const pragasLista = [
+  'Pulgão','Cochonilha','Mosca-branca','Ácaro Rajado / Ácaro Verde','Tripes',
+  'Lagarta / Traça','Broca do Caule / Broca do Fruto','Percevejo','Vaquinha / Besouro',
+  'Cigarrinha','Formiga Cortadeira','Caramujo / Lesma','Nematoide',
+  'Grilo / Gafanhoto','Minhoca / Larva no Solo','Cupim'
+];
+
+const tratPraga = {
+  'Pulgão': ['Pulgão - Suga seiva, enrola folha, atrai formiga.', 'Neem 5ml/L + Sabão de Potássio 10ml/L, 3 dias seguidos, depois 1x/semana. Controle formiga.'],
+  'Cochonilha': ['Cochonilha - Bolinha branca/marrom grudada no caule.', 'Passe algodão com álcool 70% para tirar. Depois Neem 5ml/L + Sabão de Potássio 10ml/L, 2x/semana. Controle formiga.'],
+  'Mosca-branca': ['Mosca-branca - Mosquinha branca embaixo da folha, transmite vírus.', 'Neem 5ml/L + Sabão de Potássio 10ml/L, 3 dias seguidos. Armadilha amarela adesiva.'],
+  'Ácaro Rajado / Ácaro Verde': ['Ácaro - Folha bronzeada, pontinhos, teia fina. Gosta de seco e quente.', 'Enxofre 3g/L + Neem 5ml/L, 2x/semana. Molhe a folha para aumentar umidade.'],
+  'Tripes': ['Tripes - Bichinho preto pequeno, folha prateada.', 'Neem 5ml/L + Sabão de Potássio 10ml/L, 3x na semana. Armadilha azul adesiva.'],
+  'Lagarta / Traça': ['Lagarta - Come folha, fruto, mina folha.', 'Bt 2g/L à noite, 2x/semana. Neem 5ml/L. Catação manual à noite.'],
+  'Broca do Caule / Broca do Fruto': ['Broca - Fura caule e fruto, faz galeria.', 'Corte e queime galho furado. Neem 5ml/L + Cobre na ferida. Armadilha com feromônio.'],
+  'Percevejo': ['Percevejo - Suga vagem e fruto, deixa mancha.', 'Neem 5ml/L, 2x/semana. Catação manual.'],
+  'Vaquinha / Besouro': ['Vaquinha - Besouro que come folha furando.', 'Neem 5ml/L repele. Catação manual.'],
+  'Cigarrinha': ['Cigarrinha - Transmite vírus, planta anã.', 'Neem 5ml/L 2x/semana. Elimine planta doente.'],
+  'Formiga Cortadeira': ['Formiga Cortadeira - Corta folha à noite e leva p/ ninho.', 'Ache o olheiro. Isca granulada formicida no caminho, não na planta.'],
+  'Caramujo / Lesma': ['Caramujo / Lesma - Come folha à noite, deixa baba.', 'Pote com cerveja enterrado. Catação à noite. Cal virgem ao redor do canteiro.'],
+  'Nematoide': ['Nematoide - Raiz com bolinha, planta fraca e amarela.', 'Mucuna-preta como adubo verde. Torta de mamona 100g/planta. Trichoderma no solo.'],
+  'Grilo / Gafanhoto': ['Grilo / Gafanhoto - Come folha e muda.', 'Neem 5ml/L repele. Tela de proteção em muda.'],
+  'Minhoca / Larva no Solo': ['Larva no Solo / Coró - Come raiz.', 'Trichoderma + Beauveria no solo. Revolver terra e expor ao sol.'],
+  'Cupim': ['Cupim - Come tronco e raiz.', 'Fure o cupinzeiro e aplique Fipronil conforme rótulo. Remova madeira podre perto.']
+};
+
+const tratDoenca = {
+  'Vassoura-de-bruxa': 'Poda 30cm abaixo na seca, queime. Desinfete facão. Cobre 10g/L 1x/semana. Trichoderma 5g/L 1x/15 dias. Clone CCN-51.',
+  'Podridão Parda': 'Retire fruto e enterre. Cobre 10g/L 15 em 15 dias. Fosfito 3ml/L.',
+  'Monilíase': 'AVISE DEFESA AGROPECUÁRIA. Não transporte fruto. Enterre 50cm com cal. Colha 7 em 7 dias.',
+  'Antracnose': 'Neem 5ml/L 5 em 5 dias. Cobre 10g/L alternando.',
+  'Roseliniose': 'Arranque e queime
