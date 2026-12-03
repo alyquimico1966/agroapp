@@ -240,10 +240,10 @@
         <img id="previewImg" alt="Prévia da foto selecionada" />
       </div>
 
-      <label for="culturaSelect">🌾 Cultura</label>
+      <label for="culturaSelect">🌾 Cultura / Fruta</label>
       <select id="culturaSelect">
         <option value="Qualquer Cultura" selected>Qualquer Cultura (Detectar pela foto)</option>
-        <option value="Citros">Citros</option>
+        <option value="Citros (Limão / Laranja / Tangerina)">Citros (Limão / Laranja / Tangerina)</option>
         <option value="Cacau">Cacau</option>
         <option value="Banana">Banana</option>
         <option value="Café">Café</option>
@@ -269,7 +269,7 @@
       <input type="number" id="caldaLitrosMain" value="20" min="0.5" step="0.5" />
 
       <label for="apiKeyInput">🔑 Chave API Gemini (automático por foto)</label>
-      <input type="password" id="apiKeyInput" value="AQ.Ab8RN6J85r3OkK6QYA90O1N2km63bFn_gJhqOdf_KDWdRsWYzw" placeholder="Cole sua chave API..." />
+      <input type="password" id="apiKeyInput" value="" placeholder="Cole sua chave API..." />
 
       <button type="button" class="btn btn-green" id="btnDiagnostico" onclick="executarDiagnostico()">
         🔍 DIAGNOSTICAR AGORA
@@ -280,7 +280,11 @@
       <div id="resultadoBox" class="diag-result hidden">
         <div class="diag-grid">
           <div class="info-box">
-            <small>Cultura</small>
+            <small>Tipo Identificado</small>
+            <strong id="outTipo">-</strong>
+          </div>
+          <div class="info-box">
+            <small>Cultura / Fruta</small>
             <strong id="outCultura">-</strong>
           </div>
           <div class="info-box">
@@ -379,9 +383,8 @@
   </div>
 
   <script>
-    const DEFAULT_KEY = "AQ.Ab8RN6J85r3OkK6QYA90O1N2km63bFn_gJhqOdf_KDWdRsWYzw";
     const apiKeyInput = document.getElementById('apiKeyInput');
-    apiKeyInput.value = localStorage.getItem('agroapp_key_v3') || DEFAULT_KEY;
+    apiKeyInput.value = localStorage.getItem('agroapp_key_v3') || '';
     apiKeyInput.addEventListener('input', () => {
       localStorage.setItem('agroapp_key_v3', apiKeyInput.value.trim());
     });
@@ -397,13 +400,13 @@
     ];
 
     const INSUMOS = {
-      'Bt': { dose: 2.0, un: 'g', apps: '3 aplicações', dias: 'A cada 7 dias (Dias 0, 7 e 14)', manip: '1. Usar EPI. 2. Usar água sem cloro e com pH entre 6,0 e 7,0. 3. Dissolver o pó no balde e completar o volume no tanque sob agitação. Não misturar com cobre.', aplic: 'Aplicar no fim da tarde (após 16h30) para evitar degradação solar; focar folhas novas e frutos atacados.' },
-      'Neem': { dose: 5.0, un: 'mL', apps: '3 a 4 aplicações', dias: 'A cada 5 a 7 dias (Dias 0, 5, 10 e 15)', manip: '1. Usar EPI. 2. Misturar o óleo com sabão neutro ou potássico antes de jogar na água para emulsificar bem e não separar na calda.', aplic: 'Aplicar nas horas frescas (manhã cedo ou final da tarde), molhando bem o verso das folhas e brotações.' },
-      'Cobre / Bordalesa': { dose: 2.5, un: 'g', apps: '3 aplicações', dias: 'A cada 7 a 10 dias (Dias 0, 10 e 20)', manip: '1. Usar EPI. 2. Pré-diluir em balde com pouca água e adicionar ao tanque com metade da água (pH próximo a 6,5–7,0). 3. Completar volume.', aplic: 'Aplicar de forma preventiva ou logo nos primeiros sintomas, cobrindo uniformemente folhas e frutos sem escorrer em excesso.' },
-      'Enxofre': { dose: 3.0, un: 'g', apps: '3 aplicações', dias: 'A cada 7 a 10 dias (Dias 0, 7 e 14)', manip: '1. Usar EPI. 2. Fazer pasta em balde com pouca água antes de colocar no pulverizador. 3. Não aplicar junto com óleo mineral/vegetal (respeitar 15 dias).', aplic: 'Aplicar com temperatura abaixo de 28°C para evitar queima (fitotoxidez) em folhas e frutos.' },
-      'Fosfito': { dose: 3.0, un: 'mL', apps: '2 a 3 aplicações', dias: 'A cada 10 a 14 dias (Dias 0, 10 e 20)', manip: '1. Usar EPI. 2. Adicionar na água de pulverização (pH 6,0–6,8) sob agitação constante e completar o volume.', aplic: 'Aplicar via foliar nas horas mais frescas para estimular as defesas naturais da planta.' },
-      'Trichoderma': { dose: 2.0, un: 'g', apps: '2 a 3 aplicações', dias: 'A cada 7 dias (Dias 0, 7 e 14)', manip: '1. Usar EPI. 2. Diluir em água limpa sem excesso de cloro e sem fungicidas químicos incompatíveis no tanque.', aplic: 'Aplicar no fim da tarde ou em drench/colo da planta com solo úmido.' },
-      'Sabão de Potássio': { dose: 5.0, un: 'mL', apps: '3 aplicações', dias: 'A cada 5 a 7 dias (Dias 0, 5 e 10)', manip: '1. Usar EPI. 2. Diluir diretamente na água limpa até formar solução homogênea.', aplic: 'Aplicar no início da manhã ou final da tarde, atingindo diretamente pulgões, mosca-branca e fumagina.' }
+      'Bt': { dose: 2.0, un: 'g', apps: '3 aplicações', dias: 'A cada 7 dias (Dias 0, 7 e 14)', manip: 'Usar EPI; dissolver em água sem cloro (pH 6,0 a 7,0) e agitar no tanque sem misturar com cobre.', aplic: 'Aplicar no fim da tarde (após 16h30) sobre brotações, folhas e frutos atacados.' },
+      'Neem': { dose: 5.0, un: 'mL', apps: '3 a 4 aplicações', dias: 'A cada 5 a 7 dias (Dias 0, 5, 10 e 15)', manip: 'Usar EPI; emulsionar o óleo com sabão neutro ou potássico antes de misturar na água.', aplic: 'Aplicar de manhã cedo ou no fim da tarde, cobrindo bem o verso das folhas.' },
+      'Cobre / Bordalesa': { dose: 2.5, un: 'g', apps: '3 aplicações', dias: 'A cada 7 a 10 dias (Dias 0, 10 e 20)', manip: 'Usar EPI; pré-diluir em balde e adicionar ao tanque com água limpa sob agitação constante.', aplic: 'Aplicar de forma preventiva ou nos primeiros sintomas, cobrindo uniformemente folhas e frutos.' },
+      'Enxofre': { dose: 3.0, un: 'g', apps: '3 aplicações', dias: 'A cada 7 a 10 dias (Dias 0, 7 e 14)', manip: 'Usar EPI; fazer pasta em balde antes de levar ao tanque e não misturar com óleo na mesma calda.', aplic: 'Aplicar com temperatura abaixo de 28°C para evitar queima em folhas e frutos.' },
+      'Fosfito': { dose: 3.0, un: 'mL', apps: '2 a 3 aplicações', dias: 'A cada 10 a 14 dias (Dias 0, 10 e 20)', manip: 'Usar EPI; diluir na água limpa sob agitação até solução uniforme.', aplic: 'Aplicar via foliar nas horas mais frescas para apoiar a defesa da planta.' },
+      'Trichoderma': { dose: 2.0, un: 'g', apps: '2 a 3 aplicações', dias: 'A cada 7 dias (Dias 0, 7 e 14)', manip: 'Usar EPI; diluir em água sem excesso de cloro e sem fungicidas incompatíveis.', aplic: 'Aplicar no fim da tarde ou no colo da planta com solo úmido.' },
+      'Sabão de Potássio': { dose: 5.0, un: 'mL', apps: '3 aplicações', dias: 'A cada 5 a 7 dias (Dias 0, 5 e 10)', manip: 'Usar EPI; diluir diretamente na água limpa até formar solução homogênea.', aplic: 'Aplicar de manhã cedo ou no fim da tarde, atingindo diretamente pragas e fumagina.' }
     };
 
     let tipoAtual = 'Doença';
@@ -412,14 +415,72 @@
     let ultimoDiagnostico = null;
 
     function setTipo(tipo) {
-      tipoAtual = tipo;
-      document.getElementById('btnDoenca').classList.toggle('active', tipo === 'Doença');
-      document.getElementById('btnPraga').classList.toggle('active', tipo === 'Praga');
-      document.getElementById('alvoLabel').textContent = tipo === 'Doença' ? '🦠 Doença' : '🐛 Praga';
+      tipoAtual = tipo === 'Praga' ? 'Praga' : 'Doença';
+      document.getElementById('btnDoenca').classList.toggle('active', tipoAtual === 'Doença');
+      document.getElementById('btnPraga').classList.toggle('active', tipoAtual === 'Praga');
+      document.getElementById('alvoLabel').textContent = tipoAtual === 'Doença' ? '🦠 Doença' : '🐛 Praga';
 
       const sel = document.getElementById('alvoSelect');
-      const lista = tipo === 'Doença' ? DOENCAS : PRAGAS;
+      const lista = tipoAtual === 'Doença' ? DOENCAS : PRAGAS;
       sel.innerHTML = lista.map(item => `<option value="${item}">${item}</option>`).join('');
+    }
+
+    function sincronizarCulturaSelect(culturaDetectada) {
+      const sel = document.getElementById('culturaSelect');
+      if (!culturaDetectada) return;
+      const texto = culturaDetectada.toLowerCase();
+
+      for (const opt of sel.options) {
+        if (opt.value === 'Qualquer Cultura') continue;
+        const palavras = opt.value.toLowerCase().split(/[\s()/]+/).filter(p => p.length >= 3);
+        if (palavras.some(p => texto.includes(p)) || texto.includes(opt.value.toLowerCase())) {
+          sel.value = opt.value;
+          return;
+        }
+      }
+
+      const extraOption = Array.from(sel.options).find(o => o.dataset.auto === '1');
+      if (extraOption) {
+        extraOption.value = culturaDetectada;
+        extraOption.textContent = `${culturaDetectada} (Detectado na foto)`;
+        sel.value = culturaDetectada;
+      } else {
+        const novo = document.createElement('option');
+        novo.value = culturaDetectada;
+        novo.textContent = `${culturaDetectada} (Detectado na foto)`;
+        novo.dataset.auto = '1';
+        sel.appendChild(novo);
+        sel.value = culturaDetectada;
+      }
+    }
+
+    function sincronizarAlvoSelect(alvoDetectado) {
+      const sel = document.getElementById('alvoSelect');
+      if (!alvoDetectado) return;
+      const texto = alvoDetectado.toLowerCase();
+
+      for (const opt of sel.options) {
+        if (opt.dataset.auto === '1') continue;
+        const partes = opt.value.toLowerCase().split(/[\/]+/).map(s => s.trim()).filter(Boolean);
+        if (partes.some(p => texto.includes(p) || p.includes(texto))) {
+          sel.value = opt.value;
+          return;
+        }
+      }
+
+      const extraOption = Array.from(sel.options).find(o => o.dataset.auto === '1');
+      if (extraOption) {
+        extraOption.value = alvoDetectado;
+        extraOption.textContent = `${alvoDetectado} (Detectado na foto)`;
+        sel.value = alvoDetectado;
+      } else {
+        const novo = document.createElement('option');
+        novo.value = alvoDetectado;
+        novo.textContent = `${alvoDetectado} (Detectado na foto)`;
+        novo.dataset.auto = '1';
+        sel.appendChild(novo);
+        sel.value = alvoDetectado;
+      }
     }
 
     function handlePhotoChange(event) {
@@ -445,25 +506,44 @@
       el.style.display = msg ? 'block' : 'none';
     }
 
+    function normalizarChaveInsumo(chaveRaw) {
+      const limpo = (chaveRaw || '').toLowerCase();
+      if (limpo.includes('bt') || limpo.includes('thuringiensis')) return 'Bt';
+      if (limpo.includes('neem')) return 'Neem';
+      if (limpo.includes('enxofre')) return 'Enxofre';
+      if (limpo.includes('fosfito')) return 'Fosfito';
+      if (limpo.includes('trichoderma')) return 'Trichoderma';
+      if (limpo.includes('sabão') || limpo.includes('sabao') || limpo.includes('potássio') || limpo.includes('potassio')) return 'Sabão de Potássio';
+      return 'Cobre / Bordalesa';
+    }
+
+    function montarProtocolo(tipo, cultura, alvo, chaveInsumo, litros, obs, manipExtra, aplicExtra) {
+      const chave = normalizarChaveInsumo(chaveInsumo);
+      const info = INSUMOS[chave];
+      const total = (info.dose * litros).toFixed(1).replace('.', ',');
+      const doseStr = String(info.dose).replace('.', ',');
+
+      return {
+        tipo,
+        cultura,
+        alvo,
+        chaveInsumo: chave,
+        produto: `${chave} (${doseStr} ${info.un}/L)`,
+        dosagem: `${total} ${info.un} para ${litros} L (${doseStr} ${info.un}/L)`,
+        qtd_aplicacoes: info.apps,
+        intervalo_dias: info.dias,
+        manipulacao: manipExtra || info.manip,
+        como_aplicar: `${aplicExtra || info.aplic}${obs ? ' Observação: ' + obs + '.' : ''}`
+      };
+    }
+
     function fallbackProtocolo(cultura, alvo, obs, litros) {
       const lower = (alvo + ' ' + obs).toLowerCase();
       let chave = tipoAtual === 'Praga' ? 'Neem' : 'Cobre / Bordalesa';
-      if (lower.includes('lagarta') || lower.includes('broca')) chave = 'Bt';
-      else if (lower.includes('oídio') || lower.includes('ácaro')) chave = 'Enxofre';
-      else if (lower.includes('pulgão') || lower.includes('fumagina') || lower.includes('mosca')) chave = 'Sabão de Potássio';
-
-      const info = INSUMOS[chave];
-      const total = (info.dose * litros).toFixed(1).replace('.', ',');
-      return {
-        cultura,
-        alvo,
-        produto: `${chave} (${info.dose} ${info.un}/L)`,
-        dosagem: `${total} ${info.un} para ${litros} L (${info.dose} ${info.un}/L)`,
-        qtd_aplicacoes: info.apps,
-        intervalo_dias: info.dias,
-        manipulacao: info.manip,
-        como_aplicar: `${info.aplic} ${obs ? 'Observação considerada: ' + obs + '.' : ''}`
-      };
+      if (lower.includes('lagarta') || lower.includes('broca') || lower.includes('traça')) chave = 'Bt';
+      else if (lower.includes('oídio') || lower.includes('oidio') || lower.includes('ácaro') || lower.includes('acaro')) chave = 'Enxofre';
+      else if (lower.includes('pulgão') || lower.includes('pulgao') || lower.includes('fumagina') || lower.includes('mosca')) chave = 'Sabão de Potássio';
+      return montarProtocolo(tipoAtual, cultura, alvo, chave, litros, obs);
     }
 
     async function executarDiagnostico() {
@@ -476,20 +556,14 @@
       if (photoBase64 && apiKey) {
         const btn = document.getElementById('btnDiagnostico');
         btn.disabled = true;
-        showStatus('⏳ Analisando foto automaticamente para identificar cultura, doença/praga e protocolo...');
+        showStatus('⏳ Identificando automaticamente cultura/fruta, se é Doença ou Praga, alvo específico e produto...');
 
-        const prompt = `Você é um engenheiro agrônomo especialista em fitossanidade. Analise a imagem e os dados do campo (Tipo: ${tipoAtual}; Cultura selecionada: ${culturaSel}; Alvo selecionado: ${alvoSel}; Observação: ${obs || 'nenhuma'}; Volume de calda: ${litros} L).
-Responda EXCLUSIVAMENTE em JSON válido sem markdown com estas chaves exatas:
-{
-  "cultura": "Cultura identificada na foto (ex: Citros / Limão)",
-  "alvo": "Doença ou praga identificada na foto",
-  "produto": "Produto / ingrediente ativo recomendado",
-  "dosagem": "Dose por litro e quantidade total para ${litros} L",
-  "qtd_aplicacoes": "Número de aplicações (ex: 3 aplicações)",
-  "intervalo_dias": "Intervalo em dias (ex: A cada 7 dias - Dias 0, 7 e 14)",
-  "manipulacao": "Passo a passo de EPI, preparo, diluição e pH da calda",
-  "como_aplicar": "Como aplicar no campo, horário e cronograma em dias"
-}`;
+        const prompt = `Observe a imagem com atenção. Identifique:
+1) Se o problema visível é "Doença" ou "Praga".
+2) A cultura ou fruta específica visível (ex: Limão, Laranja, Cacau, Banana, Uva, Tomate, Pimentão).
+3) O nome específico da doença ou praga visível na foto.
+4) A melhor chave de produto dentre estas opções exatas: "Cobre / Bordalesa", "Enxofre", "Neem", "Bt", "Fosfito", "Trichoderma", "Sabão de Potássio".
+Seja conciso nos textos curtos sem usar aspas duplas dentro dos valores. Observação do campo: ${obs || 'nenhuma'}.`;
 
         try {
           const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
@@ -504,22 +578,64 @@ Responda EXCLUSIVAMENTE em JSON válido sem markdown com estas chaves exatas:
                   { text: prompt },
                   { inline_data: { mime_type: photoMime, data: photoBase64 } }
                 ]
-              }]
+              }],
+              generationConfig: {
+                responseMimeType: 'application/json',
+                responseSchema: {
+                  type: 'OBJECT',
+                  properties: {
+                    tipo: { type: 'STRING', enum: ['Doença', 'Praga'] },
+                    cultura_especifica: { type: 'STRING' },
+                    alvo_especifico: { type: 'STRING' },
+                    produto_chave: {
+                      type: 'STRING',
+                      enum: ['Cobre / Bordalesa', 'Enxofre', 'Neem', 'Bt', 'Fosfito', 'Trichoderma', 'Sabão de Potássio']
+                    },
+                    resumo_campo: { type: 'STRING' }
+                  },
+                  required: ['tipo', 'cultura_especifica', 'alvo_especifico', 'produto_chave', 'resumo_campo']
+                }
+              }
             })
           });
 
           const data = await resp.json();
           if (data.error) throw new Error(data.error.message);
 
-          const raw = data.candidates[0].content.parts[0].text;
-          const clean = raw.replace(/```json|```/g, '').trim();
-          const parsed = JSON.parse(clean);
+          const raw = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const parsed = JSON.parse(raw);
 
-          ultimoDiagnostico = parsed;
-          renderResultado(parsed);
-          salvarHistorico(parsed.cultura, parsed.alvo, obs);
-          showStatus('✅ Diagnóstico automático concluído pela foto.');
-          btn.disabled = false;
+          const tipoDetectado = parsed.tipo === 'Praga' ? 'Praga' : 'Doença';
+          setTipo(tipoDetectado);
+
+          const culturaDetectada = (parsed.cultura_especifica || '').trim() || (culturaSel === 'Qualquer Cultura' ? 'Cultura identificada na foto' : culturaSel);
+          sincronizarCulturaSelect(culturaDetectada);
+
+          const alvoDetectado = (parsed.alvo_especifico || '').trim() || alvoSel;
+          sincronizarAlvoSelect(alvoDetectado);
+
+          const chaveDetectada = normalizarChaveInsumo(parsed.produto_chave);
+          const escolhaSel = document.getElementById('escolhaProdutoSelect');
+          if (Array.from(escolhaSel.options).some(o => o.value === chaveDetectada)) {
+            escolhaSel.value = chaveDetectada;
+            toggleOutroInsumo();
+          }
+
+          const proto = montarProtocolo(
+            tipoDetectado,
+            culturaDetectada,
+            alvoDetectado,
+            chaveDetectada,
+            litros,
+            obs,
+            null,
+            parsed.resumo_campo ? `${INSUMOS[chaveDetectada].aplic} (${parsed.resumo_campo.trim()})` : null
+          );
+
+          ultimoDiagnostico = proto;
+          renderResultado(proto);
+          salvarHistorico(proto.tipo, proto.cultura, proto.alvo, obs);
+          showStatus('✅ Identificação automática concluída pela foto.');
           return;
         } catch (err) {
           showStatus('⚠️ Falha na chamada da API (' + err.message + '). Gerando protocolo técnico com os dados selecionados...');
@@ -532,7 +648,7 @@ Responda EXCLUSIVAMENTE em JSON válido sem markdown com estas chaves exatas:
       const proto = fallbackProtocolo(culturaFinal, alvoSel, obs, litros);
       ultimoDiagnostico = proto;
       renderResultado(proto);
-      salvarHistorico(proto.cultura, proto.alvo, obs);
+      salvarHistorico(proto.tipo, proto.cultura, proto.alvo, obs);
       if (!photoBase64) {
         showStatus('ℹ️ Nenhuma foto anexada: diagnóstico gerado pelo seletor manual.');
       }
@@ -553,21 +669,20 @@ Responda EXCLUSIVAMENTE em JSON válido sem markdown com estas chaves exatas:
       const cultura = (ultimoDiagnostico && culturaSel === 'Qualquer Cultura')
         ? ultimoDiagnostico.cultura
         : culturaSel;
-      const alvo = (ultimoDiagnostico && !alvoSel)
-        ? ultimoDiagnostico.alvo
-        : alvoSel;
+      const alvo = ultimoDiagnostico ? ultimoDiagnostico.alvo : alvoSel;
 
       if (chosen === 'OUTRO') {
         const nomeCustom = document.getElementById('outroInsumoNome').value.trim() || 'Produto Escolhido';
         const customProto = {
+          tipo: tipoAtual,
           cultura,
           alvo,
           produto: nomeCustom,
           dosagem: `Conforme bula para ${litros} L de calda`,
           qtd_aplicacoes: '2 a 3 aplicações (conforme monitoramento)',
           intervalo_dias: 'A cada 7 dias (Dias 0, 7 e 14)',
-          manipulacao: `1. Usar EPI completo. 2. Encher metade do tanque com água limpa (${(litros / 2).toFixed(1)} L), corrigir pH se necessário (6,0–6,5), adicionar "${nomeCustom}" sob agitação e completar para ${litros} L.`,
-          como_aplicar: `Aplicar nas horas mais frescas do dia (manhã cedo ou fim da tarde), garantindo cobertura uniforme. ${obs ? 'Obs: ' + obs : ''}`
+          manipulacao: `Usar EPI completo; encher metade do tanque com água limpa (${(litros / 2).toFixed(1)} L), adicionar "${nomeCustom}" sob agitação e completar para ${litros} L.`,
+          como_aplicar: `Aplicar de manhã cedo ou no fim da tarde, garantindo cobertura uniforme. ${obs ? 'Obs: ' + obs : ''}`
         };
         ultimoDiagnostico = customProto;
         renderResultado(customProto);
@@ -575,24 +690,14 @@ Responda EXCLUSIVAMENTE em JSON válido sem markdown com estas chaves exatas:
         return;
       }
 
-      const info = INSUMOS[chosen];
-      const total = (info.dose * litros).toFixed(1).replace('.', ',');
-      const proto = {
-        cultura,
-        alvo,
-        produto: `${chosen} (${info.dose} ${info.un}/L)`,
-        dosagem: `${total} ${info.un} para ${litros} L (${info.dose} ${info.un}/L)`,
-        qtd_aplicacoes: info.apps,
-        intervalo_dias: info.dias,
-        manipulacao: info.manip,
-        como_aplicar: `${info.aplic} ${obs ? 'Obs: ' + obs : ''}`
-      };
+      const proto = montarProtocolo(tipoAtual, cultura, alvo, chosen, litros, obs);
       ultimoDiagnostico = proto;
       renderResultado(proto);
       showStatus('✅ Protocolo recalculado com o produto escolhido por você.');
     }
 
     function renderResultado(d) {
+      document.getElementById('outTipo').textContent = d.tipo || tipoAtual;
       document.getElementById('outCultura').textContent = d.cultura;
       document.getElementById('outAlvo').textContent = d.alvo;
       document.getElementById('outProduto').textContent = d.produto;
@@ -618,11 +723,11 @@ Responda EXCLUSIVAMENTE em JSON válido sem markdown com estas chaves exatas:
         `${insumo}: ${total} ${info.un} para ${litStr} L (${refStr} ${info.un}/L de referência).`;
     }
 
-    function salvarHistorico(cultura, alvo, obs) {
+    function salvarHistorico(tipo, cultura, alvo, obs) {
       const hist = JSON.parse(localStorage.getItem('agroapp_hist_v3') || '[]');
       const agora = new Date().toLocaleString('pt-BR');
       hist.unshift({
-        tipo: tipoAtual,
+        tipo: tipo || tipoAtual,
         alvo,
         cultura,
         obs,
