@@ -48,14 +48,14 @@
       background: #1b5e20;
       color: #ffffff;
     }
+    .mode-btn.nutri {
+      border-color: #0d6efd;
+      color: #0d6efd;
+    }
     .mode-btn.nutri.active {
       background: #0d6efd;
       border-color: #0d6efd;
       color: #ffffff;
-    }
-    .mode-btn.nutri {
-      border-color: #0d6efd;
-      color: #0d6efd;
     }
     label { display: block; font-weight: 600; margin: 12px 0 6px; font-size: 0.93rem; }
     input[type="text"], input[type="number"], input[type="password"], select {
@@ -149,22 +149,8 @@
       cursor: pointer;
       margin-top: 10px;
     }
-    .ref-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-      font-size: 0.83rem;
-    }
-    .ref-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 8px;
-    }
     @media (max-width: 520px) {
       .mode-btn { font-size: 0.76rem; padding: 10px 4px; }
-      .ref-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -183,7 +169,7 @@
       </div>
 
       <label>📸 Foto da folha ou planta (identifica cultura, doença, praga, falta de nutrientes ou água)</label>
-      <input type="file" id="fotoInput" accept="image/*" capture="environment" onchange="previewFoto(event)" />
+      <input type="file" id="fotoInput" accept="image/*" onchange="previewFoto(event)" />
       <img id="previewImg" alt="Pré-visualização da folha" />
 
       <label>🌾 Cultura / Fruta</label>
@@ -243,43 +229,27 @@
       </div>
 
       <div id="grupoNutricao" style="display:none;">
-        <label>💧 Deficiência Nutricional ou Estresse Fisiológico</label>
+        <label>💧 Deficiência Nutricional ou Água</label>
         <select id="nutricao">
-          <option value="Detectar automaticamente pela foto (Nutriente, Água ou Clima)">Detectar automaticamente pela foto (Nutriente, Água ou Clima)</option>
-          <optgroup label="Macronutrientes Primários">
-            <option value="Deficiência de Nitrogênio (N) - Amarelecimento uniforme folhas velhas">Nitrogênio (N) — Folha amarela uniforme (velhas)</option>
-            <option value="Deficiência de Fósforo (P) - Tom arroxeado / verde-escuro opaco">Fósforo (P) — Arroxeamento / verde-escuro</option>
-            <option value="Deficiência de Potássio (K) - Queima / necrose nas bordas e pontas">Potássio (K) — Bordas queimadas / amareladas</option>
-          </optgroup>
-          <optgroup label="Macronutrientes Secundários">
-            <option value="Deficiência de Magnésio (Mg) - Clorose internerval em folhas velhas">Magnésio (Mg) — Amarelo entre nervuras (folhas velhas)</option>
-            <option value="Deficiência de Cálcio (Ca) - Deformação, necrose apical e folhas novas">Cálcio (Ca) — Pontas necrosadas / deformação folhas novas</option>
-            <option value="Deficiência de Enxofre (S) - Amarelecimento uniforme em folhas novas">Enxofre (S) — Folhas novas totalmente amarelas</option>
-          </optgroup>
-          <optgroup label="Micronutrientes">
-            <option value="Deficiência de Ferro (Fe) - Clorose internerval intensa em folhas novas">Ferro (Fe) — Folhas novas amarelas com nervuras bem verdes</option>
-            <option value="Deficiência de Boro (B) - Folhas retorcidas, grossas e pontos necróticos">Boro (B) — Folhas encarquilhadas / necrose irregular</option>
-            <option value="Deficiência de Zinco (Zn) - Folhas pequenas, estreitas e clorose internerval">Zinco (Zn) — Folhas pequenas / clorose entre nervuras</option>
-            <option value="Deficiência de Manganês (Mn) - Pontuações necróticas e clorose reticulada">Manganês (Mn) — Amarelecimento com pontinhos escuros</option>
-          </optgroup>
-          <optgroup label="Água, Clima e Manejo">
-            <option value="Falta de Água (Estresse Hídrico) - Murcha e enrolamento">Falta de Água (Seca) — Folha murcha / enrolada</option>
-            <option value="Excesso de Água / Encharcamento - Folha caída flácida verde-escura">Excesso de Irrigação — Folha caída / asfixia radicular</option>
-            <option value="Fitotoxidez por Defensivos / Adubo - Queima química nas bordas">Queima por Defensivos / Salinidade (Fitotoxidez)</option>
-            <option value="Queimadura Solar (Escaldadura) - Mancha branca/seca exposta ao sol">Queimadura Solar — Mancha esbranquiçada/seca no centro</option>
-            <option value="Dano por Vento - Rasgos e bordas dilaceradas">Dano por Vento — Folhas rasgadas / secas nas pontas</option>
-            <option value="Dano por Geada / Frio - Tecido encharcado, escuro ou esbranquiçado">Queima por Geada / Frio</option>
-          </optgroup>
+          <option value="Detectar automaticamente pela foto (Nutriente ou Água)">Detectar automaticamente pela foto (Nutriente ou Água)</option>
+          <option value="Falta de Água (Estresse Hídrico)">Falta de Água (Estresse Hídrico)</option>
+          <option value="Excesso de Água / Encharcamento">Excesso de Água / Encharcamento</option>
+          <option value="Falta de Nitrogênio (N)">Falta de Nitrogênio (N)</option>
+          <option value="Falta de Fósforo (P)">Falta de Fósforo (P)</option>
+          <option value="Falta de Potássio (K)">Falta de Potássio (K)</option>
+          <option value="Falta de Magnésio (Mg)">Falta de Magnésio (Mg)</option>
+          <option value="Falta de Cálcio (Ca)">Falta de Cálcio (Ca)</option>
+          <option value="Falta de Enxofre (S)">Falta de Enxofre (S)</option>
+          <option value="Falta de Ferro (Fe)">Falta de Ferro (Fe)</option>
+          <option value="Falta de Boro (B)">Falta de Boro (B)</option>
+          <option value="Falta de Zinco (Zn)">Falta de Zinco (Zn)</option>
+          <option value="Falta de Manganês (Mn)">Falta de Manganês (Mn)</option>
+          <option value="Queima por Defensivos / Sol / Salinidade">Queima por Defensivos / Sol / Salinidade</option>
         </select>
-
-        <div class="ref-grid">
-          <div class="ref-card"><strong>Folhas Velhas (Baixeiras):</strong><br>N (amarelo total), P (roxo), K (borda queimada), Mg (nervura verde).</div>
-          <div class="ref-card"><strong>Folhas Novas (Ponteiros):</strong><br>Fe (nervura bem verde), S (amarelo total), Ca (ponta seca), B (deformada).</div>
-        </div>
       </div>
 
       <label>📝 Observação de campo</label>
-      <input type="text" id="observacao" placeholder="Ex: começou nas folhas velhas, solo arenoso, após fertirrigação, falta de chuva..." />
+      <input type="text" id="observacao" placeholder="Ex: começou nas folhas velhas, falta de água, solo arenoso..." />
 
       <label>💧 Volume de calda para aplicação foliar/solo (litros)</label>
       <input type="number" id="volumeCalda" value="20" min="1" />
@@ -293,25 +263,23 @@
     </div>
 
     <div class="card">
-      <h3>🧪 Calculadora Rápida de Dose (Defensivos & Foliares)</h3>
+      <h3>🧪 Calculadora Rápida de Dose</h3>
       <label>Volume de calda (litros)</label>
       <input type="number" id="calcLitros" value="20" min="1" />
       <label>Insumo / Nutriente Foliar</label>
       <select id="calcInsumo">
+        <option value="Sulfato de Magnésio|5.0|g">Sulfato de Magnésio — Falta de Mg (5,0 g/L)</option>
+        <option value="Nitrato de Cálcio Foliar|4.0|g">Nitrato de Cálcio — Falta de Ca (4,0 g/L)</option>
+        <option value="Quelato de Ferro|1.5|g">Quelato de Ferro — Falta de Fe (1,5 g/L)</option>
+        <option value="Ureia Foliar|5.0|g">Ureia Foliar — Falta de N (5,0 g/L)</option>
+        <option value="Fosfito de Potássio|2.5|mL">Fosfito de Potássio — Falta de K (2,5 mL/L)</option>
+        <option value="Ácido Bórico|1.0|g">Ácido Bórico — Falta de B (1,0 g/L)</option>
+        <option value="Sulfato de Zinco|2.0|g">Sulfato de Zinco — Falta de Zn (2,0 g/L)</option>
+        <option value="Sulfato de Manganês|2.0|g">Sulfato de Manganês — Falta de Mn (2,0 g/L)</option>
         <option value="Bt (Bacillus thuringiensis)|2.0|g">Bt — Lagartas (2,0 g/L)</option>
         <option value="Óleo de Neem|5.0|mL">Óleo de Neem — Pragas (5,0 mL/L)</option>
         <option value="Cobre / Calda Bordalesa|3.0|g">Cobre / Bordalesa — Fungos/Bactérias (3,0 g/L)</option>
         <option value="Enxofre Molhável|3.0|g">Enxofre — Oídio / Ácaro / S (3,0 g/L)</option>
-        <option value="Fosfito de Potássio|2.5|mL">Fosfito de Potássio — Resistência/K (2,5 mL/L)</option>
-        <option value="Sulfato de Magnésio (Sal Amargo)|5.0|g">Sulfato de Magnésio — Falta de Mg (5,0 g/L)</option>
-        <option value="Nitrato de Cálcio Foliar|4.0|g">Nitrato de Cálcio — Falta de Ca (4,0 g/L)</option>
-        <option value="Ureia Foliar (Baixo Biureto)|5.0|g">Ureia Foliar — Falta de N (5,0 g/L)</option>
-        <option value="Quelato de Ferro (Fe-EDDHA/EDTA)|1.5|g">Quelato de Ferro — Falta de Fe (1,5 g/L)</option>
-        <option value="Ácido Bórico|1.0|g">Ácido Bórico — Falta de B (1,0 g/L)</option>
-        <option value="Sulfato de Zinco|2.0|g">Sulfato de Zinco — Falta de Zn (2,0 g/L)</option>
-        <option value="Sulfato de Manganês|2.0|g">Sulfato de Manganês — Falta de Mn (2,0 g/L)</option>
-        <option value="Trichoderma|2.0|g">Trichoderma — Solo/Raiz (2,0 g/L)</option>
-        <option value="Sabão de Potássio|10.0|mL">Sabão de Potássio — Pulgão/Cochonilha (10,0 mL/L)</option>
       </select>
       <button type="button" class="btn-secondary" onclick="calcularDose()">CALCULAR DOSE</button>
       <p id="calcResultado" style="font-weight:700; color:#1b5e20; margin-top:10px;"></p>
@@ -347,15 +315,33 @@
     }
 
     function previewFoto(event) {
-      const file = event.target.files[0];
-      if (!file) return;
+      const file = event.target.files && event.target.files[0];
+      const img = document.getElementById('previewImg');
+
+      if (!file) {
+        imagemBase64 = null;
+        if (img) {
+          img.removeAttribute('src');
+          img.style.display = 'none';
+        }
+        return;
+      }
+
       imagemMime = file.type || 'image/jpeg';
+      if (img) {
+        img.src = URL.createObjectURL(file);
+        img.style.display = 'block';
+      }
+
       const reader = new FileReader();
       reader.onload = function(e) {
-        const img = document.getElementById('previewImg');
-        img.src = e.target.result;
-        img.style.display = 'block';
-        imagemBase64 = e.target.result.split(',')[1];
+        const res = String(e.target && e.target.result ? e.target.result : '');
+        const partes = res.split(',');
+        imagemBase64 = partes.length > 1 ? partes[1] : null;
+      };
+      reader.onerror = function() {
+        imagemBase64 = null;
+        alert('Não foi possível ler a foto. Escolha outra imagem JPG ou PNG.');
       };
       reader.readAsDataURL(file);
     }
@@ -368,7 +354,7 @@
       const unidade = val[2];
       const total = (litros * doseUnit).toFixed(1).replace('.', ',');
       document.getElementById('calcResultado').innerText =
-        `${nome}: ${total} ${unidade} para ${litros} L de calda (${doseUnit} ${unidade}/L de referência).`;
+        `${nome}: ${total} ${unidade} para ${litros} L de calda (${doseUnit} ${unidade}/L).`;
     }
 
     async function diagnosticar() {
@@ -387,37 +373,49 @@
 
       resBox.style.display = 'block';
       resBox.className = 'result-box' + (modoAtual === 'NUTRICAO' ? ' nutri-res' : '');
-      resBox.innerText = '⏳ Analisando sintomas (doenças, pragas, nutrientes e água)...';
+      resBox.innerText = '⏳ Analisando a foto...';
 
       if (!apiKey) {
         resBox.innerText =
-          `⚠️ Chave API Gemini não informada.\n\n` +
-          `Seleção manual: [${modoAtual}] ${selecaoManual} em ${cultura}.\n` +
-          `Para diagnóstico automático por foto (identificando falta de N, P, K, Mg, Ca, S, Fe, B, Zn, Mn, água, doenças ou pragas), insira sua Chave API do Google AI Studio.`;
+          `⚠️ Cole a sua Chave API Gemini no campo acima para o aplicativo analisar a foto automaticamente.\n\n` +
+          `Seleção atual: ${selecaoManual} em ${cultura}.`;
         return;
       }
 
-      const prompt = `Você é um engenheiro agrônomo especialista em fitossanidade, fisiologia vegetal e nutrição mineral de plantas.
-Analise a imagem enviada (se houver) e os dados abaixo:
-- Aba selecionada pelo usuário: ${modoAtual}
-- Cultura informada: ${cultura}
-- Suspeita selecionada: ${selecaoManual}
-- Observação de campo: ${obs || 'Nenhuma'}
-- Volume de calda disponível: ${volume} litros
+      const inputFoto = document.getElementById('fotoInput');
+      if (inputFoto && inputFoto.files && inputFoto.files[0] && !imagemBase64) {
+        imagemMime = inputFoto.files[0].type || 'image/jpeg';
+        imagemBase64 = await new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => {
+            const p = String(r.result || '').split(',');
+            resolve(p.length > 1 ? p[1] : null);
+          };
+          r.onerror = () => reject(new Error('Falha ao ler a foto.'));
+          r.readAsDataURL(inputFoto.files[0]);
+        });
+      }
 
-INSTRUÇÕES IMPORTANTES:
-1. Mesmo que o usuário tenha selecionado uma aba específica, avalie a imagem de forma completa para diferenciar com precisão se o sintoma na folha/planta é:
-   - DEFICIÊNCIA NUTRICIONAL (ex: Nitrogênio [N], Fósforo [P], Potássio [K], Magnésio [Mg], Cálcio [Ca], Enxofre [S], Ferro [Fe], Boro [B], Zinco [Zn], Manganês [Mn] — diferenciando folhas velhas/baixeiras vs. folhas novas/ponteiros e padrão de clorose/necrose).
-   - ESTRESSE HÍDRICO OU AMBIENTAL (falta de água/seca, excesso de irrigação/encharcamento, queima solar, geada, dano por vento ou fitotoxidez por defensivos/salinidade).
-   - DOENÇA (fungo, bactéria, vírus) ou PRAGA (insetos, ácaros).
-2. Responda em português claro, direto e prático para o produtor rural, contendo obrigatoriamente:
-   - **CATEGORIA IDENTIFICADA:** (Deficiência Nutricional / Estresse Hídrico ou Climático / Doença / Praga)
-   - **CULTURA DETECTADA:**
-   - **DIAGNÓSTICO PRINCIPAL (e grau de certeza):**
-   - **SINTOMAS VISUAIS QUE CONFIRMAM:** (explique por que é esse elemento/água/doença e não outro parecido)
-   - **CORREÇÃO E TRATAMENTO RECOMENDADO:** (fonte fertilizante foliar/solo, ajuste de irrigação ou defensivo)
-   - **DOSE CALCULADA PARA ${volume} LITROS DE CALDA:** (quantidade exata para preparar ${volume} L, além da recomendação via solo/fertirrigação se aplicável)
-   - **CUIDADOS E PREVENÇÃO:** (pH da calda/solo, horário de aplicação, manejo de água).`;
+      const prompt = `Você é um engenheiro agrônomo. Analise a foto e os dados abaixo e diga com clareza o que está acontecendo na planta:
+- Aba escolhida: ${modoAtual}
+- Cultura: ${cultura}
+- Opção escolhida: ${selecaoManual}
+- Observação: ${obs || 'Nenhuma'}
+- Volume de calda: ${volume} litros
+
+Identifique se é:
+1) Falta de água ou excesso de água;
+2) Falta de nutriente (Nitrogênio, Fósforo, Potássio, Magnésio, Cálcio, Enxofre, Ferro, Boro, Zinco, Manganês);
+3) Doença;
+4) Praga;
+5) Queima por sol, defensivo ou salinidade.
+
+Responda em português simples e direto com:
+- O QUE É (nutriente em falta, água, doença ou praga)
+- CULTURA IDENTIFICADA
+- POR QUE PARECE SER ISSO (sintomas na folha)
+- COMO CORRIGIR / TRATAR
+- QUANTIDADE PARA ${volume} LITROS DE CALDA (ou manejo de água/solo)`;
 
       const parts = [{ text: prompt }];
       if (imagemBase64) {
@@ -442,12 +440,49 @@ INSTRUÇÕES IMPORTANTES:
         const data = await response.json();
         if (data.error) throw new Error(data.error.message);
 
-        const texto = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Não foi possível gerar o diagnóstico.';
+        const texto = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Sem resposta.';
         resBox.innerText = texto;
 
         const tituloHist = selecaoManual.includes('Detectar')
-          ? `Diagnóstico por Foto (${modoAtual})`
-          : selecaoManual.split('—')[0].trim();
+          ? `Foto (${modoAtual})`
+          : selecaoManual;
         salvarHistorico(modoAtual, tituloHist, cultura);
       } catch (err) {
-        resBox.inner
+        resBox.innerText = `❌ Erro: ${err.message}`;
+      }
+    }
+
+    function salvarHistorico(tipo, titulo, cultura) {
+      const hist = JSON.parse(localStorage.getItem('agroapp_hist') || '[]');
+      const agora = new Date().toLocaleString('pt-BR');
+      hist.unshift({ tipo, titulo, cultura, data: agora });
+      localStorage.setItem('agroapp_hist', JSON.stringify(hist.slice(0, 40)));
+      renderHistorico();
+    }
+
+    function renderHistorico() {
+      const hist = JSON.parse(localStorage.getItem('agroapp_hist') || '[]');
+      const div = document.getElementById('listaHistorico');
+      if (!hist.length) {
+        div.innerHTML = '<p style="color:#6b7280; font-size:0.9rem;">Nenhum diagnóstico salvo ainda.</p>';
+        return;
+      }
+      div.innerHTML = hist.map(item => {
+        let badgeClass = 'badge-doenca';
+        let label = 'Doença';
+        if (item.tipo === 'PRAGA') { badgeClass = 'badge-praga'; label = 'Praga'; }
+        if (item.tipo === 'NUTRICAO') { badgeClass = 'badge-nutri'; label = 'Nutrição/Água'; }
+        return `<div class="hist-item">
+          <span><span class="badge ${badgeClass}">${label}</span><strong>${item.titulo}</strong> — ${item.cultura}</span>
+          <span style="color:#6b7280; font-size:0.8rem;">${item.data}</span>
+        </div>`;
+      }).join('');
+    }
+
+    function limparHistorico() {
+      localStorage.removeItem('agroapp_hist');
+      renderHistorico();
+    }
+  </script>
+</body>
+</html>
