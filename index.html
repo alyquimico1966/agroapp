@@ -4,252 +4,200 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AgroApp - Todas Culturas</title>
-  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1e7e34" />
   <style>
-    :root {
-      --green-dark: #1b5e20;
-      --green-main: #2e7d32;
-      --green-soft: #e8f5e9;
-      --orange: #ef6c00;
-      --bg: #eef3ee;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #d1d5db;
-    }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
-    .app-wrap { max-width: 780px; margin: 0 auto; }
-
-    .top-header {
-      text-align: center;
-      background: var(--card);
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; padding: 16px; background: #f2f5f3; color: #1f2937; }
+    .container { max-width: 760px; margin: 0 auto; }
+    .header {
+      background: #ffffff;
       border-radius: 14px;
-      padding: 16px 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      border: 1px solid #dce5dc;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
     }
-    .top-header h1 { margin: 0; font-size: 1.5rem; color: var(--green-dark); }
-    .top-header p { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
-
+    .header h1 { margin: 0; color: #1b5e20; font-size: 1.65rem; }
+    .header p { margin: 6px 0 0; color: #4b5563; font-size: 0.92rem; }
     .card {
-      background: var(--card);
+      background: #ffffff;
       border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      border: 1px solid #dce5dc;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
     }
-    .card h2 {
-      margin: 0 0 12px;
-      font-size: 1.1rem;
-      color: var(--green-dark);
-    }
-
-    .type-toggle {
+    .mode-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
     }
-    .type-btn {
-      padding: 13px;
+    .mode-btn {
+      padding: 12px 6px;
+      border: 2px solid #1b5e20;
+      background: #ffffff;
+      color: #1b5e20;
       border-radius: 10px;
-      border: 2px solid var(--green-main);
-      background: #fff;
-      color: var(--green-dark);
-      font-weight: 800;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-    .type-btn.active {
-      background: var(--green-main);
-      color: #fff;
-    }
-
-    label {
-      display: block;
       font-weight: 700;
-      font-size: 0.9rem;
-      margin: 10px 0 5px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
     }
-    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+    .mode-btn.active {
+      background: #1b5e20;
+      color: #ffffff;
+    }
+    .mode-btn.nutri.active {
+      background: #0d6efd;
+      border-color: #0d6efd;
+      color: #ffffff;
+    }
+    .mode-btn.nutri {
+      border-color: #0d6efd;
+      color: #0d6efd;
+    }
+    label { display: block; font-weight: 600; margin: 12px 0 6px; font-size: 0.93rem; }
+    input[type="text"], input[type="number"], input[type="password"], select {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
       font-size: 0.95rem;
       background: #fff;
-      color: var(--text);
     }
-
-    #previewBox {
-      margin-top: 10px;
-      text-align: center;
-      display: none;
+    input[type="file"] {
+      width: 100%;
+      padding: 9px;
+      border: 1px dashed #64748b;
+      border-radius: 9px;
+      background: #f8fafc;
     }
     #previewImg {
       max-width: 100%;
-      max-height: 250px;
+      max-height: 260px;
       border-radius: 10px;
-      border: 2px solid var(--green-main);
+      margin-top: 10px;
+      display: none;
+      object-fit: contain;
+      border: 1px solid #e2e8f0;
     }
-
-    .btn {
+    .btn-primary {
       width: 100%;
-      padding: 13px;
+      margin-top: 16px;
+      padding: 14px;
+      background: #1b5e20;
+      color: #fff;
       border: none;
       border-radius: 10px;
       font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-      margin-top: 12px;
-    }
-    .btn-green { background: var(--green-main); color: #fff; }
-    .btn-orange { background: var(--orange); color: #fff; }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .inline-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 10px;
-      align-items: end;
-    }
-    @media (max-width: 600px) {
-      .inline-row { grid-template-columns: 1fr; }
-    }
-
-    .status-banner {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: #fff8e1;
-      border-left: 4px solid var(--orange);
-      font-size: 0.9rem;
-      font-weight: 600;
-      display: none;
-    }
-
-    .diag-result {
-      background: var(--green-soft);
-      border-left: 5px solid var(--green-dark);
-      border-radius: 10px;
-      padding: 14px;
-      margin-top: 12px;
-    }
-    .diag-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .info-box {
-      background: #fff;
-      border: 1px solid #c8e6c9;
-      border-radius: 8px;
-      padding: 9px 11px;
-    }
-    .info-box small {
-      display: block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      color: var(--muted);
       font-weight: 700;
+      cursor: pointer;
     }
-    .info-box strong {
-      font-size: 0.96rem;
-      color: var(--green-dark);
-    }
-    .detail-block {
-      background: #fff;
-      border: 1px solid var(--border);
+    .btn-primary:hover { background: #144718; }
+    .btn-secondary {
+      padding: 10px 14px;
+      background: #2e7d32;
+      color: #fff;
+      border: none;
       border-radius: 8px;
-      padding: 11px 12px;
+      font-weight: 600;
+      cursor: pointer;
       margin-top: 8px;
-      line-height: 1.48;
-      font-size: 0.93rem;
     }
-    .detail-block h3 {
-      margin: 0 0 5px;
-      font-size: 0.95rem;
-      color: #b71c1c;
-    }
-
-    .my-choice-box {
-      background: #fffbf2;
-      border: 1px solid #ffcc80;
+    .result-box {
+      margin-top: 16px;
+      padding: 16px;
       border-radius: 10px;
-      padding: 12px;
-      margin-top: 12px;
+      background: #f0fdf4;
+      border-left: 5px solid #16a34a;
+      display: none;
+      line-height: 1.55;
+      white-space: pre-wrap;
     }
-
-    .history-list {
-      max-height: 280px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .result-box.nutri-res {
+      background: #eff6ff;
+      border-left-color: #2563eb;
     }
-    .history-item {
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 9px 11px;
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+    .badge-doenca { background: #fee2e2; color: #991b1b; }
+    .badge-praga { background: #fef3c7; color: #92400e; }
+    .badge-nutri { background: #dbeafe; color: #1e40af; }
+    .hist-item {
+      padding: 8px 0;
+      border-bottom: 1px solid #e5e7eb;
       font-size: 0.88rem;
       display: flex;
       justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .history-actions {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-top: 10px;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
-    .small-btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-weight: 700;
+    .btn-clear {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
       cursor: pointer;
+      margin-top: 10px;
     }
-    .hidden { display: none; }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.83rem;
+    }
+    .ref-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px;
+    }
+    @media (max-width: 520px) {
+      .mode-btn { font-size: 0.76rem; padding: 10px 4px; }
+      .ref-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="app-wrap">
-    <header class="top-header">
+  <div class="container">
+    <div class="header">
       <h1>🌱 AgroApp - TODOS</h1>
-      <p>Doenças + Pragas • Todas as culturas • Foto Automática + Minha Escolha</p>
-    </header>
+      <p>Doenças • Pragas • Deficiência Nutricional & Água • Foto Automática</p>
+    </div>
 
-    <section class="card">
-      <div class="type-toggle">
-        <button type="button" class="type-btn active" id="btnDoenca" onclick="setTipo('Doença')">🦠 DOENÇA</button>
-        <button type="button" class="type-btn" id="btnPraga" onclick="setTipo('Praga')">🐛 PRAGA</button>
+    <div class="card">
+      <div class="mode-grid">
+        <button type="button" class="mode-btn active" id="btnDoenca" onclick="setModo('DOENCA')">🦠 DOENÇA</button>
+        <button type="button" class="mode-btn" id="btnPraga" onclick="setModo('PRAGA')">🐛 PRAGA</button>
+        <button type="button" class="mode-btn nutri" id="btnNutri" onclick="setModo('NUTRICAO')">💧 NUTRIÇÃO / ÁGUA</button>
       </div>
 
-      <label for="photoFile">📸 Foto (identifica cultura, doença ou praga automaticamente)</label>
-      <input type="file" id="photoFile" accept="image/*" capture="environment" onchange="handlePhotoChange(event)" />
-      <div id="previewBox">
-        <img id="previewImg" alt="Prévia da foto selecionada" />
-      </div>
+      <label>📸 Foto da folha ou planta (identifica cultura, doença, praga, falta de nutrientes ou água)</label>
+      <input type="file" id="fotoInput" accept="image/*" capture="environment" onchange="previewFoto(event)" />
+      <img id="previewImg" alt="Pré-visualização da folha" />
 
-      <label for="culturaSelect">🌾 Cultura / Fruta</label>
-      <select id="culturaSelect">
-        <option value="Qualquer Cultura" selected>Qualquer Cultura (Detectar pela foto)</option>
+      <label>🌾 Cultura / Fruta</label>
+      <select id="cultura">
+        <option value="Qualquer Cultura (Detectar pela foto)">Qualquer Cultura (Detectar pela foto)</option>
         <option value="Citros (Limão / Laranja / Tangerina)">Citros (Limão / Laranja / Tangerina)</option>
+        <option value="Abacate (Hass / Outros)">Abacate (Hass / Outros)</option>
         <option value="Cacau">Cacau</option>
         <option value="Banana">Banana</option>
         <option value="Café">Café</option>
         <option value="Pimenta-do-reino">Pimenta-do-reino</option>
         <option value="Tomate">Tomate</option>
         <option value="Pimentão / Pimenta">Pimentão / Pimenta</option>
+        <option value="Cevada / Trigo">Cevada / Trigo</option>
         <option value="Milho">Milho</option>
         <option value="Soja">Soja</option>
         <option value="Feijão">Feijão</option>
@@ -259,513 +207,247 @@
         <option value="Ornamentais / Flores">Ornamentais / Flores</option>
       </select>
 
-      <label id="alvoLabel" for="alvoSelect">🦠 Doença</label>
-      <select id="alvoSelect"></select>
+      <div id="grupoDoenca">
+        <label>🦠 Doença</label>
+        <select id="doenca">
+          <option value="Detectar automaticamente pela foto">Detectar automaticamente pela foto</option>
+          <option value="Mancha Foliar">Mancha Foliar</option>
+          <option value="Oídio">Oídio</option>
+          <option value="Ferrugem">Ferrugem</option>
+          <option value="Mofo / Podridão Parda">Mofo / Podridão Parda</option>
+          <option value="Murcha Bacteriana / Fúngica">Murcha Bacteriana / Fúngica</option>
+          <option value="Vírus / Mosaico">Vírus / Mosaico</option>
+          <option value="Fumagina">Fumagina</option>
+          <option value="Vassoura-de-bruxa / Monilíase">Vassoura-de-bruxa / Monilíase</option>
+          <option value="Pinta Preta / Requeima">Pinta Preta / Requeima</option>
+          <option value="Antracnose">Antracnose</option>
+          <option value="Pinta-preta dos Citros / Melanose">Pinta-preta dos Citros / Melanose</option>
+        </select>
+      </div>
 
-      <label for="obsInput">📝 Observação</label>
-      <input type="text" id="obsInput" placeholder="Ex: depois da chuva, tem formiga junto, manchas no fruto..." />
+      <div id="grupoPraga" style="display:none;">
+        <label>🐛 Praga</label>
+        <select id="praga">
+          <option value="Detectar automaticamente pela foto">Detectar automaticamente pela foto</option>
+          <option value="Pulgão">Pulgão</option>
+          <option value="Cochonilha">Cochonilha</option>
+          <option value="Ácaro">Ácaro</option>
+          <option value="Mosca-branca">Mosca-branca</option>
+          <option value="Tripes">Tripes</option>
+          <option value="Lagarta-minadora">Lagarta-minadora</option>
+          <option value="Lagarta desfolhadora">Lagarta desfolhadora</option>
+          <option value="Broca do fruto / tronco">Broca do fruto / tronco</option>
+          <option value="Mirídeo / Percevejo">Mirídeo / Percevejo</option>
+          <option value="Gafanhoto / Besouro">Gafanhoto / Besouro</option>
+        </select>
+      </div>
 
-      <label for="caldaLitrosMain">💧 Volume de calda para aplicação (litros)</label>
-      <input type="number" id="caldaLitrosMain" value="20" min="0.5" step="0.5" />
+      <div id="grupoNutricao" style="display:none;">
+        <label>💧 Deficiência Nutricional ou Estresse Fisiológico</label>
+        <select id="nutricao">
+          <option value="Detectar automaticamente pela foto (Nutriente, Água ou Clima)">Detectar automaticamente pela foto (Nutriente, Água ou Clima)</option>
+          <optgroup label="Macronutrientes Primários">
+            <option value="Deficiência de Nitrogênio (N) - Amarelecimento uniforme folhas velhas">Nitrogênio (N) — Folha amarela uniforme (velhas)</option>
+            <option value="Deficiência de Fósforo (P) - Tom arroxeado / verde-escuro opaco">Fósforo (P) — Arroxeamento / verde-escuro</option>
+            <option value="Deficiência de Potássio (K) - Queima / necrose nas bordas e pontas">Potássio (K) — Bordas queimadas / amareladas</option>
+          </optgroup>
+          <optgroup label="Macronutrientes Secundários">
+            <option value="Deficiência de Magnésio (Mg) - Clorose internerval em folhas velhas">Magnésio (Mg) — Amarelo entre nervuras (folhas velhas)</option>
+            <option value="Deficiência de Cálcio (Ca) - Deformação, necrose apical e folhas novas">Cálcio (Ca) — Pontas necrosadas / deformação folhas novas</option>
+            <option value="Deficiência de Enxofre (S) - Amarelecimento uniforme em folhas novas">Enxofre (S) — Folhas novas totalmente amarelas</option>
+          </optgroup>
+          <optgroup label="Micronutrientes">
+            <option value="Deficiência de Ferro (Fe) - Clorose internerval intensa em folhas novas">Ferro (Fe) — Folhas novas amarelas com nervuras bem verdes</option>
+            <option value="Deficiência de Boro (B) - Folhas retorcidas, grossas e pontos necróticos">Boro (B) — Folhas encarquilhadas / necrose irregular</option>
+            <option value="Deficiência de Zinco (Zn) - Folhas pequenas, estreitas e clorose internerval">Zinco (Zn) — Folhas pequenas / clorose entre nervuras</option>
+            <option value="Deficiência de Manganês (Mn) - Pontuações necróticas e clorose reticulada">Manganês (Mn) — Amarelecimento com pontinhos escuros</option>
+          </optgroup>
+          <optgroup label="Água, Clima e Manejo">
+            <option value="Falta de Água (Estresse Hídrico) - Murcha e enrolamento">Falta de Água (Seca) — Folha murcha / enrolada</option>
+            <option value="Excesso de Água / Encharcamento - Folha caída flácida verde-escura">Excesso de Irrigação — Folha caída / asfixia radicular</option>
+            <option value="Fitotoxidez por Defensivos / Adubo - Queima química nas bordas">Queima por Defensivos / Salinidade (Fitotoxidez)</option>
+            <option value="Queimadura Solar (Escaldadura) - Mancha branca/seca exposta ao sol">Queimadura Solar — Mancha esbranquiçada/seca no centro</option>
+            <option value="Dano por Vento - Rasgos e bordas dilaceradas">Dano por Vento — Folhas rasgadas / secas nas pontas</option>
+            <option value="Dano por Geada / Frio - Tecido encharcado, escuro ou esbranquiçado">Queima por Geada / Frio</option>
+          </optgroup>
+        </select>
 
-      <label for="apiKeyInput">🔑 Chave API Gemini (automático por foto)</label>
-      <input type="password" id="apiKeyInput" value="" placeholder="Cole sua chave API..." />
-
-      <button type="button" class="btn btn-green" id="btnDiagnostico" onclick="executarDiagnostico()">
-        🔍 DIAGNOSTICAR AGORA
-      </button>
-
-      <div id="statusBanner" class="status-banner"></div>
-
-      <div id="resultadoBox" class="diag-result hidden">
-        <div class="diag-grid">
-          <div class="info-box">
-            <small>Tipo Identificado</small>
-            <strong id="outTipo">-</strong>
-          </div>
-          <div class="info-box">
-            <small>Cultura / Fruta</small>
-            <strong id="outCultura">-</strong>
-          </div>
-          <div class="info-box">
-            <small>Alvo (Doença / Praga)</small>
-            <strong id="outAlvo">-</strong>
-          </div>
-          <div class="info-box">
-            <small>Produto Indicado</small>
-            <strong id="outProduto">-</strong>
-          </div>
-          <div class="info-box">
-            <small>Dosagem</small>
-            <strong id="outDosagem">-</strong>
-          </div>
-          <div class="info-box">
-            <small>Qtd. de Aplicações</small>
-            <strong id="outAplicacoes">-</strong>
-          </div>
-          <div class="info-box">
-            <small>Dias / Intervalo</small>
-            <strong id="outDias">-</strong>
-          </div>
-        </div>
-
-        <div class="detail-block">
-          <h3>🧪 Maneira de Manipular e Preparar</h3>
-          <div id="outManipulacao">-</div>
-        </div>
-
-        <div class="detail-block">
-          <h3>🚜 Como Aplicar e Cronograma em Dias</h3>
-          <div id="outComoAplicar">-</div>
-        </div>
-
-        <div class="my-choice-box">
-          <strong>✍️ Minha Escolha (alterar produto manualmente)</strong>
-          <label for="escolhaProdutoSelect">Escolher Produto:</label>
-          <select id="escolhaProdutoSelect" onchange="toggleOutroInsumo()">
-            <option value="Cobre / Bordalesa">Cobre / Bordalesa (2,5 g/L)</option>
-            <option value="Enxofre">Enxofre Molhável (3,0 g/L)</option>
-            <option value="Neem">Óleo de Neem + Sabão de Potássio (5,0 mL/L)</option>
-            <option value="Bt">Bacillus thuringiensis - Bt (2,0 g/L)</option>
-            <option value="Fosfito">Fosfito de Potássio (3,0 mL/L)</option>
-            <option value="Trichoderma">Trichoderma spp. (2,0 g/L)</option>
-            <option value="Sabão de Potássio">Sabão de Potássio (5,0 mL/L)</option>
-            <option value="OUTRO">Outro produto (digitar)...</option>
-          </select>
-
-          <input type="text" id="outroInsumoNome" class="hidden" style="margin-top:8px;" placeholder="Digite o nome do produto escolhido..." />
-
-          <button type="button" class="btn btn-orange" onclick="aplicarMinhaEscolha()">
-            ✅ USAR MINHA ESCOLHA E RECALCULAR
-          </button>
+        <div class="ref-grid">
+          <div class="ref-card"><strong>Folhas Velhas (Baixeiras):</strong><br>N (amarelo total), P (roxo), K (borda queimada), Mg (nervura verde).</div>
+          <div class="ref-card"><strong>Folhas Novas (Ponteiros):</strong><br>Fe (nervura bem verde), S (amarelo total), Ca (ponta seca), B (deformada).</div>
         </div>
       </div>
-    </section>
 
-    <section class="card">
-      <h2>🧪 Calculadora de Dose (Referência)</h2>
-      <div class="inline-row">
-        <div>
-          <label for="calcLitros">Volume de calda (litros)</label>
-          <input type="number" id="calcLitros" value="1" min="0.5" step="0.5" />
-        </div>
-        <div>
-          <label for="calcInsumo">Insumo</label>
-          <select id="calcInsumo">
-            <option value="Bt" selected>Bt</option>
-            <option value="Neem">Neem</option>
-            <option value="Cobre / Bordalesa">Cobre / Bordalesa</option>
-            <option value="Enxofre">Enxofre</option>
-            <option value="Fosfito">Fosfito</option>
-            <option value="Trichoderma">Trichoderma</option>
-            <option value="Sabão de Potássio">Sabão de Potássio</option>
-          </select>
-        </div>
-        <div>
-          <button type="button" class="btn btn-green" style="margin-top:0;" onclick="calcularDoseReferencia()">CALCULAR</button>
-        </div>
-      </div>
-      <div id="calcOutput" style="margin-top:10px; font-weight:700; color:var(--green-dark);">
-        Bt: 2,0 g para 1 L (2 g/L de referência).
-      </div>
-    </section>
+      <label>📝 Observação de campo</label>
+      <input type="text" id="observacao" placeholder="Ex: começou nas folhas velhas, solo arenoso, após fertirrigação, falta de chuva..." />
 
-    <section class="card">
-      <h2>📚 Histórico</h2>
-      <div id="historyList" class="history-list"></div>
-      <div class="history-actions">
-        <button type="button" class="small-btn" onclick="limparHistorico()">Limpar</button>
-        <button type="button" class="small-btn" onclick="alert('No Chrome/Edge ou celular: toque nos 3 pontinhos (⋮) > Instalar aplicativo ou Adicionar à tela inicial.')">
-          📱 COMO INSTALAR COMO APP
-        </button>
-      </div>
-    </section>
+      <label>💧 Volume de calda para aplicação foliar/solo (litros)</label>
+      <input type="number" id="volumeCalda" value="20" min="1" />
+
+      <label>🔑 Chave API Gemini (automático por foto)</label>
+      <input type="password" id="apiKey" placeholder="Cole sua chave API Gemini aqui (fica salva no aparelho)" />
+
+      <button type="button" class="btn-primary" onclick="diagnosticar()">🔍 DIAGNOSTICAR AGORA</button>
+
+      <div id="resultado" class="result-box"></div>
+    </div>
+
+    <div class="card">
+      <h3>🧪 Calculadora Rápida de Dose (Defensivos & Foliares)</h3>
+      <label>Volume de calda (litros)</label>
+      <input type="number" id="calcLitros" value="20" min="1" />
+      <label>Insumo / Nutriente Foliar</label>
+      <select id="calcInsumo">
+        <option value="Bt (Bacillus thuringiensis)|2.0|g">Bt — Lagartas (2,0 g/L)</option>
+        <option value="Óleo de Neem|5.0|mL">Óleo de Neem — Pragas (5,0 mL/L)</option>
+        <option value="Cobre / Calda Bordalesa|3.0|g">Cobre / Bordalesa — Fungos/Bactérias (3,0 g/L)</option>
+        <option value="Enxofre Molhável|3.0|g">Enxofre — Oídio / Ácaro / S (3,0 g/L)</option>
+        <option value="Fosfito de Potássio|2.5|mL">Fosfito de Potássio — Resistência/K (2,5 mL/L)</option>
+        <option value="Sulfato de Magnésio (Sal Amargo)|5.0|g">Sulfato de Magnésio — Falta de Mg (5,0 g/L)</option>
+        <option value="Nitrato de Cálcio Foliar|4.0|g">Nitrato de Cálcio — Falta de Ca (4,0 g/L)</option>
+        <option value="Ureia Foliar (Baixo Biureto)|5.0|g">Ureia Foliar — Falta de N (5,0 g/L)</option>
+        <option value="Quelato de Ferro (Fe-EDDHA/EDTA)|1.5|g">Quelato de Ferro — Falta de Fe (1,5 g/L)</option>
+        <option value="Ácido Bórico|1.0|g">Ácido Bórico — Falta de B (1,0 g/L)</option>
+        <option value="Sulfato de Zinco|2.0|g">Sulfato de Zinco — Falta de Zn (2,0 g/L)</option>
+        <option value="Sulfato de Manganês|2.0|g">Sulfato de Manganês — Falta de Mn (2,0 g/L)</option>
+        <option value="Trichoderma|2.0|g">Trichoderma — Solo/Raiz (2,0 g/L)</option>
+        <option value="Sabão de Potássio|10.0|mL">Sabão de Potássio — Pulgão/Cochonilha (10,0 mL/L)</option>
+      </select>
+      <button type="button" class="btn-secondary" onclick="calcularDose()">CALCULAR DOSE</button>
+      <p id="calcResultado" style="font-weight:700; color:#1b5e20; margin-top:10px;"></p>
+    </div>
+
+    <div class="card">
+      <h3>📚 Histórico de Diagnósticos</h3>
+      <div id="listaHistorico"></div>
+      <button type="button" class="btn-clear" onclick="limparHistorico()">Limpar Histórico</button>
+    </div>
   </div>
 
   <script>
-    const apiKeyInput = document.getElementById('apiKeyInput');
-    apiKeyInput.value = localStorage.getItem('agroapp_key_v3') || '';
-    apiKeyInput.addEventListener('input', () => {
-      localStorage.setItem('agroapp_key_v3', apiKeyInput.value.trim());
-    });
+    let modoAtual = 'DOENCA';
+    let imagemBase64 = null;
+    let imagemMime = 'image/jpeg';
 
-    const DOENCAS = [
-      'Mancha Foliar', 'Oídio', 'Ferrugem', 'Mofo',
-      'Murcha', 'Vírus', 'Fumagina', 'Deficiência',
-      'Vassoura-de-bruxa', 'Pinta Preta', 'Antracnose', 'Pinta-preta dos Citros / Melanose'
-    ];
-    const PRAGAS = [
-      'Pulgão', 'Lagarta / Traça', 'Mosca-branca', 'Nematoide',
-      'Ácaro Rajado / Ácaro Verde', 'Cochonilha', 'Psilídeo', 'Broca / Percevejo'
-    ];
-
-    const INSUMOS = {
-      'Bt': { dose: 2.0, un: 'g', apps: '3 aplicações', dias: 'A cada 7 dias (Dias 0, 7 e 14)', manip: 'Usar EPI; dissolver em água sem cloro (pH 6,0 a 7,0) e agitar no tanque sem misturar com cobre.', aplic: 'Aplicar no fim da tarde (após 16h30) sobre brotações, folhas e frutos atacados.' },
-      'Neem': { dose: 5.0, un: 'mL', apps: '3 a 4 aplicações', dias: 'A cada 5 a 7 dias (Dias 0, 5, 10 e 15)', manip: 'Usar EPI; emulsionar o óleo com sabão neutro ou potássico antes de misturar na água.', aplic: 'Aplicar de manhã cedo ou no fim da tarde, cobrindo bem o verso das folhas.' },
-      'Cobre / Bordalesa': { dose: 2.5, un: 'g', apps: '3 aplicações', dias: 'A cada 7 a 10 dias (Dias 0, 10 e 20)', manip: 'Usar EPI; pré-diluir em balde e adicionar ao tanque com água limpa sob agitação constante.', aplic: 'Aplicar de forma preventiva ou nos primeiros sintomas, cobrindo uniformemente folhas e frutos.' },
-      'Enxofre': { dose: 3.0, un: 'g', apps: '3 aplicações', dias: 'A cada 7 a 10 dias (Dias 0, 7 e 14)', manip: 'Usar EPI; fazer pasta em balde antes de levar ao tanque e não misturar com óleo na mesma calda.', aplic: 'Aplicar com temperatura abaixo de 28°C para evitar queima em folhas e frutos.' },
-      'Fosfito': { dose: 3.0, un: 'mL', apps: '2 a 3 aplicações', dias: 'A cada 10 a 14 dias (Dias 0, 10 e 20)', manip: 'Usar EPI; diluir na água limpa sob agitação até solução uniforme.', aplic: 'Aplicar via foliar nas horas mais frescas para apoiar a defesa da planta.' },
-      'Trichoderma': { dose: 2.0, un: 'g', apps: '2 a 3 aplicações', dias: 'A cada 7 dias (Dias 0, 7 e 14)', manip: 'Usar EPI; diluir em água sem excesso de cloro e sem fungicidas incompatíveis.', aplic: 'Aplicar no fim da tarde ou no colo da planta com solo úmido.' },
-      'Sabão de Potássio': { dose: 5.0, un: 'mL', apps: '3 aplicações', dias: 'A cada 5 a 7 dias (Dias 0, 5 e 10)', manip: 'Usar EPI; diluir diretamente na água limpa até formar solução homogênea.', aplic: 'Aplicar de manhã cedo ou no fim da tarde, atingindo diretamente pragas e fumagina.' }
+    window.onload = () => {
+      const savedKey = localStorage.getItem('agroapp_gemini_key');
+      if (savedKey) document.getElementById('apiKey').value = savedKey;
+      renderHistorico();
     };
 
-    let tipoAtual = 'Doença';
-    let photoBase64 = null;
-    let photoMime = 'image/jpeg';
-    let ultimoDiagnostico = null;
+    function setModo(modo) {
+      modoAtual = modo;
+      document.getElementById('btnDoenca').classList.toggle('active', modo === 'DOENCA');
+      document.getElementById('btnPraga').classList.toggle('active', modo === 'PRAGA');
+      document.getElementById('btnNutri').classList.toggle('active', modo === 'NUTRICAO');
 
-    function setTipo(tipo) {
-      tipoAtual = tipo === 'Praga' ? 'Praga' : 'Doença';
-      document.getElementById('btnDoenca').classList.toggle('active', tipoAtual === 'Doença');
-      document.getElementById('btnPraga').classList.toggle('active', tipoAtual === 'Praga');
-      document.getElementById('alvoLabel').textContent = tipoAtual === 'Doença' ? '🦠 Doença' : '🐛 Praga';
-
-      const sel = document.getElementById('alvoSelect');
-      const lista = tipoAtual === 'Doença' ? DOENCAS : PRAGAS;
-      sel.innerHTML = lista.map(item => `<option value="${item}">${item}</option>`).join('');
+      document.getElementById('grupoDoenca').style.display = modo === 'DOENCA' ? 'block' : 'none';
+      document.getElementById('grupoPraga').style.display = modo === 'PRAGA' ? 'block' : 'none';
+      document.getElementById('grupoNutricao').style.display = modo === 'NUTRICAO' ? 'block' : 'none';
     }
 
-    function sincronizarCulturaSelect(culturaDetectada) {
-      const sel = document.getElementById('culturaSelect');
-      if (!culturaDetectada) return;
-      const texto = culturaDetectada.toLowerCase();
-
-      for (const opt of sel.options) {
-        if (opt.value === 'Qualquer Cultura') continue;
-        const palavras = opt.value.toLowerCase().split(/[\s()/]+/).filter(p => p.length >= 3);
-        if (palavras.some(p => texto.includes(p)) || texto.includes(opt.value.toLowerCase())) {
-          sel.value = opt.value;
-          return;
-        }
-      }
-
-      const extraOption = Array.from(sel.options).find(o => o.dataset.auto === '1');
-      if (extraOption) {
-        extraOption.value = culturaDetectada;
-        extraOption.textContent = `${culturaDetectada} (Detectado na foto)`;
-        sel.value = culturaDetectada;
-      } else {
-        const novo = document.createElement('option');
-        novo.value = culturaDetectada;
-        novo.textContent = `${culturaDetectada} (Detectado na foto)`;
-        novo.dataset.auto = '1';
-        sel.appendChild(novo);
-        sel.value = culturaDetectada;
-      }
-    }
-
-    function sincronizarAlvoSelect(alvoDetectado) {
-      const sel = document.getElementById('alvoSelect');
-      if (!alvoDetectado) return;
-      const texto = alvoDetectado.toLowerCase();
-
-      for (const opt of sel.options) {
-        if (opt.dataset.auto === '1') continue;
-        const partes = opt.value.toLowerCase().split(/[\/]+/).map(s => s.trim()).filter(Boolean);
-        if (partes.some(p => texto.includes(p) || p.includes(texto))) {
-          sel.value = opt.value;
-          return;
-        }
-      }
-
-      const extraOption = Array.from(sel.options).find(o => o.dataset.auto === '1');
-      if (extraOption) {
-        extraOption.value = alvoDetectado;
-        extraOption.textContent = `${alvoDetectado} (Detectado na foto)`;
-        sel.value = alvoDetectado;
-      } else {
-        const novo = document.createElement('option');
-        novo.value = alvoDetectado;
-        novo.textContent = `${alvoDetectado} (Detectado na foto)`;
-        novo.dataset.auto = '1';
-        sel.appendChild(novo);
-        sel.value = alvoDetectado;
-      }
-    }
-
-    function handlePhotoChange(event) {
+    function previewFoto(event) {
       const file = event.target.files[0];
-      if (!file) {
-        photoBase64 = null;
-        document.getElementById('previewBox').style.display = 'none';
-        return;
-      }
-      photoMime = file.type || 'image/jpeg';
+      if (!file) return;
+      imagemMime = file.type || 'image/jpeg';
       const reader = new FileReader();
-      reader.onload = (e) => {
-        document.getElementById('previewImg').src = e.target.result;
-        document.getElementById('previewBox').style.display = 'block';
-        photoBase64 = e.target.result.split(',')[1];
+      reader.onload = function(e) {
+        const img = document.getElementById('previewImg');
+        img.src = e.target.result;
+        img.style.display = 'block';
+        imagemBase64 = e.target.result.split(',')[1];
       };
       reader.readAsDataURL(file);
     }
 
-    function showStatus(msg) {
-      const el = document.getElementById('statusBanner');
-      el.textContent = msg;
-      el.style.display = msg ? 'block' : 'none';
-    }
-
-    function normalizarChaveInsumo(chaveRaw) {
-      const limpo = (chaveRaw || '').toLowerCase();
-      if (limpo.includes('bt') || limpo.includes('thuringiensis')) return 'Bt';
-      if (limpo.includes('neem')) return 'Neem';
-      if (limpo.includes('enxofre')) return 'Enxofre';
-      if (limpo.includes('fosfito')) return 'Fosfito';
-      if (limpo.includes('trichoderma')) return 'Trichoderma';
-      if (limpo.includes('sabão') || limpo.includes('sabao') || limpo.includes('potássio') || limpo.includes('potassio')) return 'Sabão de Potássio';
-      return 'Cobre / Bordalesa';
-    }
-
-    function montarProtocolo(tipo, cultura, alvo, chaveInsumo, litros, obs, manipExtra, aplicExtra) {
-      const chave = normalizarChaveInsumo(chaveInsumo);
-      const info = INSUMOS[chave];
-      const total = (info.dose * litros).toFixed(1).replace('.', ',');
-      const doseStr = String(info.dose).replace('.', ',');
-
-      return {
-        tipo,
-        cultura,
-        alvo,
-        chaveInsumo: chave,
-        produto: `${chave} (${doseStr} ${info.un}/L)`,
-        dosagem: `${total} ${info.un} para ${litros} L (${doseStr} ${info.un}/L)`,
-        qtd_aplicacoes: info.apps,
-        intervalo_dias: info.dias,
-        manipulacao: manipExtra || info.manip,
-        como_aplicar: `${aplicExtra || info.aplic}${obs ? ' Observação: ' + obs + '.' : ''}`
-      };
-    }
-
-    function fallbackProtocolo(cultura, alvo, obs, litros) {
-      const lower = (alvo + ' ' + obs).toLowerCase();
-      let chave = tipoAtual === 'Praga' ? 'Neem' : 'Cobre / Bordalesa';
-      if (lower.includes('lagarta') || lower.includes('broca') || lower.includes('traça')) chave = 'Bt';
-      else if (lower.includes('oídio') || lower.includes('oidio') || lower.includes('ácaro') || lower.includes('acaro')) chave = 'Enxofre';
-      else if (lower.includes('pulgão') || lower.includes('pulgao') || lower.includes('fumagina') || lower.includes('mosca')) chave = 'Sabão de Potássio';
-      return montarProtocolo(tipoAtual, cultura, alvo, chave, litros, obs);
-    }
-
-    async function executarDiagnostico() {
-      const litros = parseFloat(document.getElementById('caldaLitrosMain').value) || 20;
-      const culturaSel = document.getElementById('culturaSelect').value;
-      const alvoSel = document.getElementById('alvoSelect').value;
-      const obs = document.getElementById('obsInput').value.trim();
-      const apiKey = apiKeyInput.value.trim();
-
-      if (photoBase64 && apiKey) {
-        const btn = document.getElementById('btnDiagnostico');
-        btn.disabled = true;
-        showStatus('⏳ Identificando automaticamente cultura/fruta, se é Doença ou Praga, alvo específico e produto...');
-
-        const prompt = `Observe a imagem com atenção. Identifique:
-1) Se o problema visível é "Doença" ou "Praga".
-2) A cultura ou fruta específica visível (ex: Limão, Laranja, Cacau, Banana, Uva, Tomate, Pimentão).
-3) O nome específico da doença ou praga visível na foto.
-4) A melhor chave de produto dentre estas opções exatas: "Cobre / Bordalesa", "Enxofre", "Neem", "Bt", "Fosfito", "Trichoderma", "Sabão de Potássio".
-Seja conciso nos textos curtos sem usar aspas duplas dentro dos valores. Observação do campo: ${obs || 'nenhuma'}.`;
-
-        try {
-          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'x-goog-api-key': apiKey
-            },
-            body: JSON.stringify({
-              contents: [{
-                parts: [
-                  { text: prompt },
-                  { inline_data: { mime_type: photoMime, data: photoBase64 } }
-                ]
-              }],
-              generationConfig: {
-                responseMimeType: 'application/json',
-                responseSchema: {
-                  type: 'OBJECT',
-                  properties: {
-                    tipo: { type: 'STRING', enum: ['Doença', 'Praga'] },
-                    cultura_especifica: { type: 'STRING' },
-                    alvo_especifico: { type: 'STRING' },
-                    produto_chave: {
-                      type: 'STRING',
-                      enum: ['Cobre / Bordalesa', 'Enxofre', 'Neem', 'Bt', 'Fosfito', 'Trichoderma', 'Sabão de Potássio']
-                    },
-                    resumo_campo: { type: 'STRING' }
-                  },
-                  required: ['tipo', 'cultura_especifica', 'alvo_especifico', 'produto_chave', 'resumo_campo']
-                }
-              }
-            })
-          });
-
-          const data = await resp.json();
-          if (data.error) throw new Error(data.error.message);
-
-          const raw = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          const parsed = JSON.parse(raw);
-
-          const tipoDetectado = parsed.tipo === 'Praga' ? 'Praga' : 'Doença';
-          setTipo(tipoDetectado);
-
-          const culturaDetectada = (parsed.cultura_especifica || '').trim() || (culturaSel === 'Qualquer Cultura' ? 'Cultura identificada na foto' : culturaSel);
-          sincronizarCulturaSelect(culturaDetectada);
-
-          const alvoDetectado = (parsed.alvo_especifico || '').trim() || alvoSel;
-          sincronizarAlvoSelect(alvoDetectado);
-
-          const chaveDetectada = normalizarChaveInsumo(parsed.produto_chave);
-          const escolhaSel = document.getElementById('escolhaProdutoSelect');
-          if (Array.from(escolhaSel.options).some(o => o.value === chaveDetectada)) {
-            escolhaSel.value = chaveDetectada;
-            toggleOutroInsumo();
-          }
-
-          const proto = montarProtocolo(
-            tipoDetectado,
-            culturaDetectada,
-            alvoDetectado,
-            chaveDetectada,
-            litros,
-            obs,
-            null,
-            parsed.resumo_campo ? `${INSUMOS[chaveDetectada].aplic} (${parsed.resumo_campo.trim()})` : null
-          );
-
-          ultimoDiagnostico = proto;
-          renderResultado(proto);
-          salvarHistorico(proto.tipo, proto.cultura, proto.alvo, obs);
-          showStatus('✅ Identificação automática concluída pela foto.');
-          return;
-        } catch (err) {
-          showStatus('⚠️ Falha na chamada da API (' + err.message + '). Gerando protocolo técnico com os dados selecionados...');
-        } finally {
-          btn.disabled = false;
-        }
-      }
-
-      const culturaFinal = culturaSel === 'Qualquer Cultura' ? 'Cultura não especificada' : culturaSel;
-      const proto = fallbackProtocolo(culturaFinal, alvoSel, obs, litros);
-      ultimoDiagnostico = proto;
-      renderResultado(proto);
-      salvarHistorico(proto.tipo, proto.cultura, proto.alvo, obs);
-      if (!photoBase64) {
-        showStatus('ℹ️ Nenhuma foto anexada: diagnóstico gerado pelo seletor manual.');
-      }
-    }
-
-    function toggleOutroInsumo() {
-      const val = document.getElementById('escolhaProdutoSelect').value;
-      document.getElementById('outroInsumoNome').classList.toggle('hidden', val !== 'OUTRO');
-    }
-
-    function aplicarMinhaEscolha() {
-      const litros = parseFloat(document.getElementById('caldaLitrosMain').value) || 20;
-      const culturaSel = document.getElementById('culturaSelect').value;
-      const alvoSel = document.getElementById('alvoSelect').value;
-      const obs = document.getElementById('obsInput').value.trim();
-      const chosen = document.getElementById('escolhaProdutoSelect').value;
-
-      const cultura = (ultimoDiagnostico && culturaSel === 'Qualquer Cultura')
-        ? ultimoDiagnostico.cultura
-        : culturaSel;
-      const alvo = ultimoDiagnostico ? ultimoDiagnostico.alvo : alvoSel;
-
-      if (chosen === 'OUTRO') {
-        const nomeCustom = document.getElementById('outroInsumoNome').value.trim() || 'Produto Escolhido';
-        const customProto = {
-          tipo: tipoAtual,
-          cultura,
-          alvo,
-          produto: nomeCustom,
-          dosagem: `Conforme bula para ${litros} L de calda`,
-          qtd_aplicacoes: '2 a 3 aplicações (conforme monitoramento)',
-          intervalo_dias: 'A cada 7 dias (Dias 0, 7 e 14)',
-          manipulacao: `Usar EPI completo; encher metade do tanque com água limpa (${(litros / 2).toFixed(1)} L), adicionar "${nomeCustom}" sob agitação e completar para ${litros} L.`,
-          como_aplicar: `Aplicar de manhã cedo ou no fim da tarde, garantindo cobertura uniforme. ${obs ? 'Obs: ' + obs : ''}`
-        };
-        ultimoDiagnostico = customProto;
-        renderResultado(customProto);
-        showStatus('✅ Protocolo atualizado com sua escolha de produto.');
-        return;
-      }
-
-      const proto = montarProtocolo(tipoAtual, cultura, alvo, chosen, litros, obs);
-      ultimoDiagnostico = proto;
-      renderResultado(proto);
-      showStatus('✅ Protocolo recalculado com o produto escolhido por você.');
-    }
-
-    function renderResultado(d) {
-      document.getElementById('outTipo').textContent = d.tipo || tipoAtual;
-      document.getElementById('outCultura').textContent = d.cultura;
-      document.getElementById('outAlvo').textContent = d.alvo;
-      document.getElementById('outProduto').textContent = d.produto;
-      document.getElementById('outDosagem').textContent = d.dosagem;
-      document.getElementById('outAplicacoes').textContent = d.qtd_aplicacoes;
-      document.getElementById('outDias').textContent = d.intervalo_dias;
-      document.getElementById('outManipulacao').textContent = d.manipulacao;
-      document.getElementById('outComoAplicar').textContent = d.como_aplicar;
-
-      const box = document.getElementById('resultadoBox');
-      box.classList.remove('hidden');
-      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    function calcularDoseReferencia() {
+    function calcularDose() {
       const litros = parseFloat(document.getElementById('calcLitros').value) || 1;
-      const insumo = document.getElementById('calcInsumo').value;
-      const info = INSUMOS[insumo];
-      const total = (info.dose * litros).toFixed(1).replace('.', ',');
-      const refStr = String(info.dose).replace('.', ',');
-      const litStr = String(litros).replace('.', ',');
-      document.getElementById('calcOutput').textContent =
-        `${insumo}: ${total} ${info.un} para ${litStr} L (${refStr} ${info.un}/L de referência).`;
+      const val = document.getElementById('calcInsumo').value.split('|');
+      const nome = val[0];
+      const doseUnit = parseFloat(val[1]);
+      const unidade = val[2];
+      const total = (litros * doseUnit).toFixed(1).replace('.', ',');
+      document.getElementById('calcResultado').innerText =
+        `${nome}: ${total} ${unidade} para ${litros} L de calda (${doseUnit} ${unidade}/L de referência).`;
     }
 
-    function salvarHistorico(tipo, cultura, alvo, obs) {
-      const hist = JSON.parse(localStorage.getItem('agroapp_hist_v3') || '[]');
-      const agora = new Date().toLocaleString('pt-BR');
-      hist.unshift({
-        tipo: tipo || tipoAtual,
-        alvo,
-        cultura,
-        obs,
-        data: agora
-      });
-      localStorage.setItem('agroapp_hist_v3', JSON.stringify(hist.slice(0, 30)));
-      renderHistorico();
-    }
+    async function diagnosticar() {
+      const apiKey = document.getElementById('apiKey').value.trim();
+      const cultura = document.getElementById('cultura').value;
+      const obs = document.getElementById('observacao').value.trim();
+      const volume = document.getElementById('volumeCalda').value || 20;
+      const resBox = document.getElementById('resultado');
 
-    function renderHistorico() {
-      const hist = JSON.parse(localStorage.getItem('agroapp_hist_v3') || '[]');
-      const el = document.getElementById('historyList');
-      if (!hist.length) {
-        el.innerHTML = '<div style="color:#6b7280; font-size:0.9rem;">Nenhum registro no histórico ainda.</div>';
+      if (apiKey) localStorage.setItem('agroapp_gemini_key', apiKey);
+
+      let selecaoManual = '';
+      if (modoAtual === 'DOENCA') selecaoManual = document.getElementById('doenca').value;
+      if (modoAtual === 'PRAGA') selecaoManual = document.getElementById('praga').value;
+      if (modoAtual === 'NUTRICAO') selecaoManual = document.getElementById('nutricao').value;
+
+      resBox.style.display = 'block';
+      resBox.className = 'result-box' + (modoAtual === 'NUTRICAO' ? ' nutri-res' : '');
+      resBox.innerText = '⏳ Analisando sintomas (doenças, pragas, nutrientes e água)...';
+
+      if (!apiKey) {
+        resBox.innerText =
+          `⚠️ Chave API Gemini não informada.\n\n` +
+          `Seleção manual: [${modoAtual}] ${selecaoManual} em ${cultura}.\n` +
+          `Para diagnóstico automático por foto (identificando falta de N, P, K, Mg, Ca, S, Fe, B, Zn, Mn, água, doenças ou pragas), insira sua Chave API do Google AI Studio.`;
         return;
       }
-      el.innerHTML = hist.map(item => `
-        <div class="history-item">
-          <div>
-            <strong>[${item.tipo}] ${item.alvo}</strong> — ${item.cultura}
-            ${item.obs ? `<div style="color:#4b5563;">Obs: ${item.obs}</div>` : ''}
-          </div>
-          <div style="color:#6b7280; font-size:0.8rem;">${item.data}</div>
-        </div>
-      `).join('');
-    }
 
-    function limparHistorico() {
-      localStorage.removeItem('agroapp_hist_v3');
-      renderHistorico();
-    }
+      const prompt = `Você é um engenheiro agrônomo especialista em fitossanidade, fisiologia vegetal e nutrição mineral de plantas.
+Analise a imagem enviada (se houver) e os dados abaixo:
+- Aba selecionada pelo usuário: ${modoAtual}
+- Cultura informada: ${cultura}
+- Suspeita selecionada: ${selecaoManual}
+- Observação de campo: ${obs || 'Nenhuma'}
+- Volume de calda disponível: ${volume} litros
 
-    setTipo('Doença');
-    renderHistorico();
+INSTRUÇÕES IMPORTANTES:
+1. Mesmo que o usuário tenha selecionado uma aba específica, avalie a imagem de forma completa para diferenciar com precisão se o sintoma na folha/planta é:
+   - DEFICIÊNCIA NUTRICIONAL (ex: Nitrogênio [N], Fósforo [P], Potássio [K], Magnésio [Mg], Cálcio [Ca], Enxofre [S], Ferro [Fe], Boro [B], Zinco [Zn], Manganês [Mn] — diferenciando folhas velhas/baixeiras vs. folhas novas/ponteiros e padrão de clorose/necrose).
+   - ESTRESSE HÍDRICO OU AMBIENTAL (falta de água/seca, excesso de irrigação/encharcamento, queima solar, geada, dano por vento ou fitotoxidez por defensivos/salinidade).
+   - DOENÇA (fungo, bactéria, vírus) ou PRAGA (insetos, ácaros).
+2. Responda em português claro, direto e prático para o produtor rural, contendo obrigatoriamente:
+   - **CATEGORIA IDENTIFICADA:** (Deficiência Nutricional / Estresse Hídrico ou Climático / Doença / Praga)
+   - **CULTURA DETECTADA:**
+   - **DIAGNÓSTICO PRINCIPAL (e grau de certeza):**
+   - **SINTOMAS VISUAIS QUE CONFIRMAM:** (explique por que é esse elemento/água/doença e não outro parecido)
+   - **CORREÇÃO E TRATAMENTO RECOMENDADO:** (fonte fertilizante foliar/solo, ajuste de irrigação ou defensivo)
+   - **DOSE CALCULADA PARA ${volume} LITROS DE CALDA:** (quantidade exata para preparar ${volume} L, além da recomendação via solo/fertirrigação se aplicável)
+   - **CUIDADOS E PREVENÇÃO:** (pH da calda/solo, horário de aplicação, manejo de água).`;
 
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
-  </script>
-</body>
-</html>
+      const parts = [{ text: prompt }];
+      if (imagemBase64) {
+        parts.push({
+          inline_data: {
+            mime_type: imagemMime,
+            data: imagemBase64
+          }
+        });
+      }
+
+      try {
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts }] })
+          }
+        );
+
+        const data = await response.json();
+        if (data.error) throw new Error(data.error.message);
+
+        const texto = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Não foi possível gerar o diagnóstico.';
+        resBox.innerText = texto;
+
+        const tituloHist = selecaoManual.includes('Detectar')
+          ? `Diagnóstico por Foto (${modoAtual})`
+          : selecaoManual.split('—')[0].trim();
+        salvarHistorico(modoAtual, tituloHist, cultura);
+      } catch (err) {
+        resBox.inner
