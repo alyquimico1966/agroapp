@@ -3,583 +3,921 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AgroApp — Index Completo (Calda Bordalesa, Antifungos, Antibactérias, Antipragas e Nutrientes)</title>
+  <title>AgroApp — Index Completo de Insumos e Seleção Automática</title>
   <style>
     :root {
-      --fundo: #f3f7f4;
-      --card: #ffffff;
-      --suave: #e6f1ea;
-      --primaria: #1b6b3f;
-      --primaria-escura: #124b2c;
-      --texto: #19221b;
-      --secundario: #566359;
-      --borda: #cfddd2;
+      --verde-escuro: #1b5e20;
+      --verde-medio: #2e7d32;
+      --verde-claro: #e8f5e9;
+      --borda: #c8e6c9;
+      --texto: #1f2933;
+      --muted: #52606d;
+      --erro-bg: #fef2f2;
+      --erro-borda: #dc2626;
+      --alerta-bg: #fff8e1;
+      --alerta-borda: #f59e0b;
+      --fundo: #f4f7f5;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--fundo);
+      background-color: var(--fundo);
       color: var(--texto);
-      line-height: 1.45;
+      padding: 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
     }
 
     header {
-      background: var(--primaria);
-      color: #ffffff;
-      padding: 16px 20px;
+      background: linear-gradient(135deg, var(--verde-escuro), var(--verde-medio));
+      color: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(27, 94, 32, 0.15);
     }
 
     header h1 {
-      margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.45rem;
+      margin-bottom: 4px;
     }
 
     header p {
-      margin: 4px 0 0;
-      font-size: 0.88rem;
-      color: #dcf0e3;
-    }
-
-    main {
-      max-width: 960px;
-      margin: 18px auto 48px;
-      padding: 0 16px;
-      display: grid;
-      gap: 16px;
+      font-size: 0.92rem;
+      opacity: 0.92;
     }
 
     .card {
-      background: var(--card);
+      background: #fff;
       border: 1px solid var(--borda);
       border-radius: 12px;
       padding: 18px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     }
 
     .card h2 {
-      margin: 0 0 12px;
-      font-size: 1.05rem;
-      color: var(--primaria-escura);
+      font-size: 1.12rem;
+      color: var(--verde-escuro);
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--verde-claro);
+      padding-bottom: 6px;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
     }
 
     label {
       display: block;
       font-weight: 600;
-      font-size: 0.88rem;
-      margin-bottom: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
     }
 
     input[type="text"],
     input[type="password"],
     input[type="number"],
-    input[type="file"],
     select {
       width: 100%;
       padding: 10px 12px;
-      border: 1px solid var(--borda);
+      border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.94rem;
-      background: #ffffff;
-      color: var(--texto);
+      font-size: 0.95rem;
+      background-color: #fff;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--verde-medio);
+      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
     }
 
     button {
-      background: var(--primaria);
-      color: #ffffff;
+      background-color: var(--verde-medio);
+      color: #fff;
       border: none;
+      padding: 11px 18px;
       border-radius: 8px;
-      padding: 10px 16px;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
     }
 
     button:hover {
-      background: var(--primaria-escura);
+      background-color: var(--verde-escuro);
     }
 
     button:disabled {
-      opacity: 0.55;
+      background-color: #94a3b8;
       cursor: not-allowed;
     }
 
-    .btn-claro {
-      background: var(--suave);
-      color: var(--primaria-escura);
-      border: 1px solid var(--borda);
+    .btn-secundario {
+      background-color: #e2e8f0;
+      color: #1e293b;
     }
 
-    .acoes {
+    .btn-secundario:hover {
+      background-color: #cbd5e1;
+    }
+
+    .row-actions {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
       margin-top: 12px;
+      align-items: center;
     }
 
-    .preview {
+    .preview-box {
       margin-top: 12px;
-      padding: 12px;
-      border: 1px dashed var(--borda);
-      border-radius: 10px;
-      background: #fafdfb;
       text-align: center;
     }
 
-    .preview img {
+    .preview-box img {
       max-width: 100%;
-      max-height: 300px;
-      border-radius: 8px;
+      max-height: 280px;
+      border-radius: 10px;
+      border: 1px solid var(--borda);
       object-fit: contain;
     }
 
-    .caixa-diagnostico {
-      background: var(--suave);
-      border: 1px solid #b6d6c1;
-      border-radius: 10px;
+    .diagnostico-box {
+      background-color: var(--verde-claro);
+      border-left: 5px solid var(--verde-escuro);
       padding: 14px;
-    }
-
-    .caixa-insumo {
-      margin-top: 14px;
-      background: #f5faf6;
-      border: 1px solid #c2dec9;
-      border-radius: 10px;
-      padding: 14px;
-    }
-
-    .caixa-calda {
-      margin-top: 12px;
-      background: #ffffff;
-      border: 1px solid var(--borda);
       border-radius: 8px;
-      padding: 12px;
+      margin-top: 14px;
+      white-space: pre-wrap;
+      font-size: 0.94rem;
+    }
+
+    .erro-box {
+      background-color: var(--erro-bg);
+      border: 1px solid #fca5a5;
+      border-left: 5px solid var(--erro-borda);
+      color: #991b1b;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 0.9rem;
     }
 
     .resultado-calda {
-      padding: 10px 12px;
+      background-color: #f0fdf4;
+      border: 1px solid #86efac;
+      border-left: 5px solid var(--verde-medio);
+      padding: 14px;
       border-radius: 8px;
-      background: var(--suave);
-      color: var(--primaria-escura);
+      margin-top: 14px;
+      font-size: 0.96rem;
+    }
+
+    .dose-destaque {
+      font-size: 1.25rem;
       font-weight: 700;
+      color: var(--verde-escuro);
     }
 
-    .status {
-      margin-top: 10px;
-      font-size: 0.88rem;
-      color: var(--secundario);
-    }
-
-    .erro {
-      margin-top: 10px;
-      padding: 10px 12px;
+    .aviso-seguranca {
+      background-color: var(--alerta-bg);
+      border-left: 5px solid var(--alerta-borda);
+      padding: 12px 14px;
       border-radius: 8px;
-      background: #fdecec;
-      border: 1px solid #f5c2c2;
-      color: #9b1c1c;
       font-size: 0.88rem;
+      color: #78350f;
+      margin-top: 12px;
+    }
+
+    .status-msg {
+      font-size: 0.86rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>AgroApp — Diagnóstico e Lista Completa de Insumos</h1>
-    <p>Calda Bordalesa, Antifungos, Antibactérias, Antipragas, Herbicidas e Nutrientes em uma lista única</p>
-  </header>
+  <div class="container">
+    <header>
+      <h1>🌱 AgroApp — Diagnóstico e Lista Completa de Insumos</h1>
+      <p>Seleção automática do insumo a partir da imagem + lista única completa, dose por volume de calda e número de aplicações.</p>
+    </header>
 
-  <main>
-    <!-- 1. Chave API -->
+    <!-- 1. Chave Gemini API -->
     <section class="card">
       <h2>1. Chave da Gemini API</h2>
       <div class="grid-2">
         <div>
-          <label for="apiKey">Chave Gemini API</label>
-          <input type="password" id="apiKey" placeholder="Cole sua chave AIza..." />
+          <label for="apiKeyInput">Chave Gemini API</label>
+          <input type="password" id="apiKeyInput" placeholder="Cole sua chave AIza..." />
         </div>
-        <div class="acoes" style="align-items: flex-end; margin-top: 0;">
-          <button type="button" onclick="salvarChave()">Salvar Chave</button>
-          <button type="button" class="btn-claro" onclick="limparChave()">Apagar Chave</button>
+        <div>
+          <label for="modeloInfo">Modelo Gemini Ativo</label>
+          <input type="text" id="modeloInfo" value="gemini-3.5-flash-lite" readonly />
         </div>
       </div>
-      <div class="status" id="statusChave"></div>
+      <div class="row-actions">
+        <button type="button" id="salvarChaveBtn">Salvar Chave</button>
+        <button type="button" class="btn-secundario" id="apagarChaveBtn">Apagar Chave</button>
+        <span class="status-msg" id="statusChave"></span>
+      </div>
     </section>
 
-    <!-- 2. Imagem -->
+    <!-- 2. Foto para Análise -->
     <section class="card">
       <h2>2. Foto para Análise</h2>
       <div class="grid-2">
         <div>
           <label for="fotoInput">Selecionar imagem ou câmera</label>
-          <input type="file" id="fotoInput" accept="image/*" capture="environment" onchange="carregarFoto(event)" />
+          <input type="file" id="fotoInput" accept="image/*" capture="environment" />
         </div>
         <div>
           <label for="contextoInput">Contexto (cultura, solo, fase)</label>
-          <input type="text" id="contextoInput" placeholder="Ex: Pimentão, solo arenoso, gotejo" />
+          <input type="text" id="contextoInput" placeholder="Ex: Pimentão, solo arenoso, gotejo..." />
         </div>
       </div>
 
-      <div class="preview" id="previewBox" style="display: none;">
+      <div class="preview-box" id="previewBox" style="display: none;">
         <img id="previewImg" alt="Prévia da imagem" />
       </div>
 
-      <div class="acoes">
-        <button type="button" id="btnDiagnosticar" onclick="diagnosticar()" disabled>Diagnosticar e Escolher Insumo</button>
+      <div class="row-actions">
+        <button type="button" id="analisarBtn" disabled>Diagnosticar e Escolher Insumo</button>
+        <button type="button" class="btn-secundario" id="limparBtn">Limpar</button>
+        <span class="status-msg" id="statusAnalise"></span>
       </div>
 
-      <div class="status" id="statusDiag">Envie uma foto para começar.</div>
-      <div class="erro" id="erroDiag" style="display: none;"></div>
+      <div class="erro-box" id="erroBox" style="display: none;"></div>
+      <div class="diagnostico-box" id="diagnosticoBox" style="display: none;"></div>
     </section>
 
-    <!-- 3. Diagnóstico -->
-    <section class="card" id="cardDiag" style="display: none;">
-      <h2>3. Diagnóstico</h2>
-      <div class="caixa-diagnostico">
-        <strong id="diagTipo"></strong>
-        <h3 id="diagTitulo" style="margin: 4px 0 6px;"></h3>
-        <p id="diagCultura" style="margin: 0 0 6px; font-weight: 600;"></p>
-        <p id="diagDetalhes" style="margin: 0 0 8px;"></p>
-        <p id="diagConduta" style="margin: 0; color: var(--primaria-escura);"></p>
-      </div>
-    </section>
-
-    <!-- 4. Lista Única Completa de Insumos -->
-    <section class="card">
+    <!-- 4. Lista Única de Insumos e Cálculo -->
+    <section class="card" id="secaoInsumos">
       <h2>4. Lista Única de Insumos</h2>
-      <div>
-        <label for="selectInsumo">Insumo Selecionado</label>
-        <select id="selectInsumo" onchange="atualizarInsumo()">
-          <option value="">-- Aguardando detecção automática ou escolha manual --</option>
-        </select>
-      </div>
-
-      <div class="caixa-insumo" id="boxInsumo" style="display: none;">
-        <h3 id="insumoTitulo" style="margin: 0 0 6px;"></h3>
-        <p style="margin: 4px 0;"><strong>Dose orientativa:</strong> <span id="insumoDose"></span></p>
-        <p style="margin: 4px 0;"><strong>Frequência:</strong> <span id="insumoFreq"></span></p>
-        <p id="insumoObs" style="margin: 4px 0; color: var(--secundario);"></p>
-
-        <div class="caixa-calda">
-          <strong>Cálculo por Volume de Calda e Área</strong>
-          <div class="grid-3" style="margin-top: 8px;">
-            <div>
-              <label for="caldaLitros">Volume de calda (L)</label>
-              <input type="number" id="caldaLitros" min="1" step="any" value="100" oninput="calcularDose()" />
-            </div>
-            <div>
-              <label for="areaM2">Área (m²)</label>
-              <input type="number" id="areaM2" min="1" step="any" value="1000" oninput="calcularDose()" />
-            </div>
-            <div>
-              <label>Quantidade estimada</label>
-              <div class="resultado-calda" id="resultadoCalda">—</div>
-            </div>
-          </div>
-          <small id="notaCalda" style="display: block; margin-top: 6px; color: var(--secundario);"></small>
+      <div class="grid-2">
+        <div>
+          <label for="selectInsumo">Insumo Selecionado</label>
+          <select id="selectInsumo">
+            <option value="">-- Aguardando detecção automática ou escolha manual --</option>
+          </select>
+        </div>
+        <div>
+          <label for="volumeCalda">Volume de Calda (Litros)</label>
+          <input type="number" id="volumeCalda" value="20" min="0.1" step="0.5" />
         </div>
       </div>
+
+      <div class="resultado-calda" id="resultadoCalda"></div>
+
+      <div class="aviso-seguranca">
+        <strong>⚠️ Atenção ao preparo da calda e limpeza do pulverizador:</strong> Não misture fertilizantes com <strong>Cálcio</strong> (Nitrato de Cálcio) ou <strong>Calda Bordalesa</strong> diretamente com <strong>Sulfatos</strong> (Sulfato de Magnésio, Potássio ou Amônio), <strong>Fosfatos</strong> (MAP/MKP) ou produtos alcalinos incompatíveis no mesmo tanque sem teste prévio. Após usar <strong>herbicidas</strong> (Glifosato, Glufosinato, 2,4-D, Cletodim), lave completamente o pulverizador antes de aplicar nutrientes foliares ou fungicidas.
+      </div>
     </section>
-  </main>
+  </div>
 
   <script>
-    const STORAGE_CHAVE = "agroapp_gemini_key";
+    const MODELO_ATIVO = "gemini-3.5-flash-lite";
 
-    const INSUMOS = [
-      // CALDA BORDALESA, ANTIFUNGOS E ANTIBACTÉRIAS
-      { id: "calda_bordalesa", grupo: "CALDA BORDALESA / ANTIFUNGO / ANTIBACTÉRIA", nome: "Calda Bordalesa (Sulfato de Cobre + Cal Virgem/Hidratada)", dose: "Conforme concentração técnica (ex: 0,5% a 1% em calda; verificar pH neutro antes de aplicar)", freq: "Preventivo a cada 7–14 dias conforme pressão e cultura", obs: "Ação protetora contra fungos e bactérias; testar pH (próximo de 7) e evitar excesso em brotações sensíveis ou florada aberta.", un: "g", porL: 10, porHa: 5000 },
-      { id: "fung_oxicloreto_cobre", grupo: "ANTIFUNGO / ANTIBACTÉRIA", nome: "Oxicloreto / Hidróxido de Cobre (Fungicida e Bactericida Cúprico)", dose: "1,5–3 g/L (conforme bula e registro local)", freq: "Preventivo a cada 7–14 dias", obs: "Atua contra fungos causadores de manchas/míldios e bactérias fitopatogênicas.", un: "g", porL: 2, porHa: 2000 },
-      { id: "fung_mancozebe", grupo: "ANTIFUNGO", nome: "Mancozebe (Fungicida Protetor Multissítio)", dose: "2–3 g/L (conforme bula e cultura)", freq: "A cada 7–10 dias em condições úmidas", obs: "Protetor multissítio de amplo espectro contra doenças fúngicas foliares.", un: "g", porL: 2.5, porHa: 2500 },
-      { id: "fung_estrobilurina_triazol", grupo: "ANTIFUNGO", nome: "Azoxistrobina + Difenoconazol / Tebuconazol (Fungicida Sistêmico)", dose: "Conforme bula registrada para o alvo e cultura", freq: "Conforme bula; alternar princípios ativos", obs: "Rotacionar modos de ação para prevenir resistência fúngica.", un: "mL", porL: 1.5, porHa: 1000 },
-      { id: "fung_piraclostrobina", grupo: "ANTIFUNGO", nome: "Piraclostrobina / Fungicida Sistêmico e de Contato", dose: "Conforme bula registrada para a cultura", freq: "Conforme bula e monitoramento", obs: "Manejo de doenças fúngicas respeitando rotação de grupos químicos.", un: "mL", porL: 1.5, porHa: 1000 },
-      { id: "fung_enxofre", grupo: "ANTIFUNGO / ACARICIDA", nome: "Enxofre Fungicida / Acaricida (80–99%)", dose: "2–4 g/L (conforme bula e temperatura)", freq: "A cada 7–14 dias", obs: "Auxilia no controle de oídio e ácaros; evitar aplicar em temperaturas muito elevadas.", un: "g", porL: 2.5, porHa: 3000 },
-      { id: "bio_trichoderma_bacillus", grupo: "ANTIFUNGO / ANTIBACTÉRIA BIOLÓGICO", nome: "Trichoderma harzianum / Bacillus subtilis / Bacillus amyloliquefaciens", dose: "Conforme concentração do produto comercial (solo ou parte aérea)", freq: "A cada 7–15 dias conforme orientação do rótulo", obs: "Controle biológico preventivo contra fungos de solo/folha e supressão bacteriana.", un: "mL", porL: 2, porHa: 2000 },
+    const INSUMOS = {
+      ureia_agricola: {
+        nome: "[NITROGÊNIO] Ureia Agrícola (45% N)",
+        dose: 5.0,
+        unidade: "g",
+        aplicacoes: "2 aplicações a cada 7 a 10 dias"
+      },
+      nitrato_calcio_n: {
+        nome: "[NITROGÊNIO] Nitrato de Cálcio (15,5% N + 19% Ca)",
+        dose: 4.0,
+        unidade: "g",
+        aplicacoes: "3 aplicações a cada 7 a 10 dias"
+      },
+      nitrato_amonio: {
+        nome: "[NITROGÊNIO] Nitrato de Amônio (33% N)",
+        dose: 4.0,
+        unidade: "g",
+        aplicacoes: "2 aplicações a cada 10 dias"
+      },
+      sulfato_amonio: {
+        nome: "[NITROGÊNIO] Sulfato de Amônio (21% N + 24% S)",
+        dose: 5.0,
+        unidade: "g",
+        aplicacoes: "2 aplicações a cada 10 dias"
+      },
+      nasa_humic_n: {
+        nome: "[NITROGÊNIO / NASA AGRO] NASA Agro - Humic N (13-07-07) + Ácidos Húmicos/Fúlvicos",
+        dose: 4.0,
+        unidade: "mL",
+        aplicacoes: "2 a 3 aplicações a cada 7 a 10 dias"
+      },
+      nasa_humic_nk: {
+        nome: "[NITROGÊNIO / NASA AGRO] NASA Agro - Humic NK (13-02-12) + Ácidos Húmicos/Fúlvicos",
+        dose: 4.0,
+        unidade: "mL",
+        aplicacoes: "2 a 3 aplicações a cada 7 a 10 dias"
+      },
+      map_purificado: {
+        nome: "[FÓSFORO] MAP Purificado (12% N + 61% P2O5)",
+        dose: 4.0,
+        unidade: "g",
+        aplicacoes: "2 aplicações a cada 10 dias"
+      },
+      mkp: {
+        nome: "[FÓSFORO] Fosfato Monopotássico - MKP (0% N + 52% P2O5 + 34% K2O)",
+        dose: 4.0,
+        unidade: "g",
+        aplicacoes: "2 a 3 aplicações a cada 7 a 10 dias"
+      },
+      ssp: {
+        nome: "[FÓSFORO] Superfosfato Simples - SSP (18% P2O5 + 12% S)",
+        dose: 6.0,
+        unidade: "g",
+        aplicacoes: "1 a 2 aplicações conforme manejo"
+      },
+      tsp: {
+        nome: "[FÓSFORO] Superfosfato Triplo - TSP (46% P2O5)",
+        dose: 5.0,
+        unidade: "g",
+        aplicacoes: "1 a 2 aplicações conforme manejo"
+      },
+      acido_fosforico: {
+        nome: "[FÓSFORO] Ácido Fosfórico Agrícola (P2O5)",
+        dose: 1.5,
+        unidade: "mL",
+        aplicacoes: "2 aplicações a cada 10 dias (monitorar pH da calda)"
+      },
+      nasa_humic_p: {
+        nome: "[FÓSFORO / NASA AGRO] NASA Agro - Humic P (07-13-07) + Ácidos Húmicos/Fúlvicos",
+        dose: 4.0,
+        unidade: "mL",
+        aplicacoes: "2 a 3 aplicações a cada 7 a 10 dias"
+      },
+      kcl: {
+        nome: "[POTÁSSIO] Cloreto de Potássio - KCl (60% K2O)",
+        dose: 5.0,
+        unidade: "g",
+        aplicacoes: "2 aplicações a cada 10 dias (evitar excesso em culturas sensíveis ao cloro)"
+      },
+      nitrato_potassio: {
+        nome: "[POTÁSSIO] Nitrato de Potássio (13% N + 46% K2O)",
+        dose: 10.0,
+        unidade: "g",
+        aplicacoes: "2 a 3 aplicações a cada 7 dias"
+      },
+      sulfato_potassio: {
+        nome: "[POTÁSSIO] Sulfato de Potássio (50% K2O + 18% S)",
+        dose: 5.0,
+        unidade: "g",
+        aplicacoes: "2 a 3 aplicações a cada 7 a 10 dias"
+      },
+      nasa_humic_k: {
+        nome: "[POTÁSSIO / NASA AGRO] NASA Agro - Humic K (07-07-13) + Ácidos Húmicos/Fúlvicos",
+        dose: 4.0,
+        unidade: "mL",
+        aplicacoes: "2 a 3 aplicações a cada 7 a 10 dias"
+      },
+      nitrato_calcio: {
+        nome: "[CÁLCIO] Nitrato de Cálcio (19% Ca + 15,5% N)",
+        dose: 4.0,
+        unidade: "g",
+        aplicacoes: "3 aplicações a cada 7 a 10 dias"
+      },
+      cloreto_calcio: {
+        nome: "[CÁLCIO] Cloreto de Cálcio (27% Ca)",
+        dose: 3.0,
+        unidade: "g",
+        aplicacoes: "2 a 3 aplicações a cada 10 dias"
+      },
+      calcario_dolomitico: {
+        nome: "[CÁLCIO / MG] Calcário Dolomítico (PRNT 80–95%, Ca + Mg)",
+        dose: 10.0,
+        unidade: "g",
+        aplicacoes: "1 aplicação de correção conforme análise de solo"
+      },
+      calcario_calcitico: {
+        nome: "[CÁLCIO] Calcário Calcítico (Alto teor de Ca)",
+        dose: 10.0,
+        unidade: "g",
+        aplicacoes: "1 aplicação de correção conforme análise de solo"
+      },
+      nitrato_magnesio: {
+        nome: "[MAGNÉSIO] Nitrato de Magnésio (9,5% Mg + 11% N)",
+        dose: 4.0,
+        unidade: "g",
+        aplicacoes: "2 a 3 aplicações a cada 7 a 10 dias"
+      },
+      sulfato_magnesio: {
+        nome: "[MAGNÉSIO] Sulfato de Magnésio (9% Mg + 13% S)",
+        dose: 5.0,
+        unidade: "g",
+        aplicacoes: "2 a 3 aplicações a cada 7 a 10 dias"
+      },
+      oxido_magnesio: {
+        nome: "[MAGNÉSIO] Óxido de Magnésio Agrícola (MgO)",
+        dose: 4.0,
+        unidade: "g",
+        aplicacoes: "1 a 2 aplicações conforme necessidade"
+      },
+      gesso_agricola: {
+        nome: "[ENXOFRE] Gesso Agrícola (Sulfato de Cálcio - Ca + S)",
+        dose: 10.0,
+        unidade: "g",
+        aplicacoes: "1 aplicação de condicionamento/enxofre conforme solo"
+      },
+      enxofre_elementar: {
+        nome: "[ENXOFRE] Enxofre Elementar (80–99% S)",
+        dose: 3.0,
+        unidade: "g",
+        aplicacoes: "2 aplicações a cada 10 dias (evitar calor > 30°C)"
+      },
+      acido_borico: {
+        nome: "[BORO] Ácido Bórico (17% B)",
+        dose: 1.0,
+        unidade: "g",
+        aplicacoes: "2 aplicações a cada 10 dias (pré-florada / pegamento)"
+      },
+      octaborato_sodio: {
+        nome: "[BORO] Octaborato de Sódio (20% B)",
+        dose: 1.0,
+        unidade: "g",
+        aplicacoes: "2 aplicações a cada 10 dias"
+      },
+      boro_complexado: {
+        nome: "[BORO] Boro Complexado / Etanolamina",
+        dose: 1.5,
+        unidade: "mL",
+        aplicacoes: "2 aplicações a cada 10 dias"
+      },
+      ferro_eddha: {
+        nome: "[FERRO] Ferro Quelato EDDHA (6% Fe)",
+        dose: 1.5,
+        unidade: "g",
+        aplicacoes: "2 a 3 aplicações a cada 7 a 10 dias"
+      },
+      ferro_edta: {
+        nome: "[FERRO] Ferro Quelato EDTA (Fe)",
+        dose: 1.5,
+        unidade: "g",
+        aplicacoes: "2 a 3 aplicações a cada 7 a 10 dias"
+      },
+      sulfato_ferroso: {
+        nome: "[FERRO] Sulfato Ferroso (19–20% Fe)",
+        dose: 2.0,
+        unidade: "g",
+        aplicacoes: "2 aplicações a cada 10 dias"
+      },
+      zinco_quelatado: {
+        nome: "[ZINCO] Zinco Quelatado / Sulfato de Zinco (Zn)",
+        dose: 2.0,
+        unidade: "g",
+        aplicacoes: "2 aplicações a cada 10 a 15 dias"
+      },
+      manganes_quelatado: {
+        nome: "[MANGANÊS] Manganês Quelatado / Sulfato de Manganês (Mn)",
+        dose: 2.0,
+        unidade: "g",
+        aplicacoes: "2 aplicações a cada 10 a 15 dias"
+      },
+      cobre_quelatado: {
+        nome: "[COBRE] Cobre Quelatado / Micronutriente Cu",
+        dose: 1.5,
+        unidade: "mL",
+        aplicacoes: "2 aplicações a cada 10 dias"
+      },
+      molibdenio: {
+        nome: "[MOLIBDÊNIO] Molibdênio (Molibdato de Sódio / Amônio)",
+        dose: 0.5,
+        unidade: "g",
+        aplicacoes: "1 a 2 aplicações no desenvolvimento vegetativo"
+      },
+      silicato_potassio: {
+        nome: "[SILÍCIO / K] Silicato de Potássio (Si + K)",
+        dose: 3.0,
+        unidade: "mL",
+        aplicacoes: "3 aplicações a cada 7 a 10 dias"
+      },
+      nasa_macros_micros: {
+        nome: "[NASA AGRO / MICROS] NASA Agro - 10 Macro/Micros Quelatados + Ácidos Húmicos/Fúlvicos (Habo)",
+        dose: 3.0,
+        unidade: "mL",
+        aplicacoes: "2 a 3 aplicações a cada 7 a 10 dias"
+      },
+      antifungo_calda_bordalesa: {
+        nome: "[ANTIFUNGO / BACTERICIDA] Calda Bordalesa (Sulfato de Cobre + Cal Virgem/Hidratada)",
+        dose: 10.0,
+        unidade: "mL",
+        aplicacoes: "2 a 3 aplicações a cada 7 a 14 dias"
+      },
+      antifungo_calda_sulfocalcica: {
+        nome: "[ANTIFUNGO / ANTIÁCARO] Calda Sulfocálcica (Enxofre + Cálcio)",
+        dose: 10.0,
+        unidade: "mL",
+        aplicacoes: "2 aplicações a cada 10 a 14 dias"
+      },
+      antifungo_cobre: {
+        nome: "[ANTIFUNGO / BACTERICIDA] Oxicloreto / Hidróxido de Cobre (Fungicida/Bactericida Cúprico)",
+        dose: 3.0,
+        unidade: "g",
+        aplicacoes: "2 a 3 aplicações a cada 7 a 10 dias"
+      },
+      antifungo_mancozebe: {
+        nome: "[ANTIFUNGO] Mancozebe (Fungicida Protetor Multissítio)",
+        dose: 2.5,
+        unidade: "g",
+        aplicacoes: "3 aplicações a cada 7 dias"
+      },
+      antifungo_captana_folpete: {
+        nome: "[ANTIFUNGO] Captana / Folpete (Fungicida Protetor de Contato)",
+        dose: 2.5,
+        unidade: "g",
+        aplicacoes: "2 a 3 aplicações a cada 7 a 10 dias"
+      },
+      antifungo_clorotalonil: {
+        nome: "[ANTIFUNGO] Clorotalonil (Fungicida Protetor Folhagem/Frutos)",
+        dose: 2.0,
+        unidade: "mL",
+        aplicacoes: "2 a 3 aplicações a cada 7 a 10 dias"
+      },
+      antifungo_sistemico: {
+        nome: "[ANTIFUNGO] Azoxistrobina + Difenoconazol / Tebuconazol (Sistêmico)",
+        dose: 1.0,
+        unidade: "mL",
+        aplicacoes: "2 aplicações a cada 14 dias"
+      },
+      antifungo_piraclostrobina_epoxiconazol: {
+        nome: "[ANTIFUNGO] Piraclostrobina + Epoxiconazol / Fluxapiroxade (Sistêmico)",
+        dose: 1.0,
+        unidade: "mL",
+        aplicacoes: "2 aplicações a cada 14 dias"
+      },
+      antifungo_metalaxil_fosetil: {
+        nome: "[ANTIFUNGO] Metalaxil-M / Fosetil-Al / Cimoxanil (Oomicetos / Míldio / Podridões)",
+        dose: 2.5,
+        unidade: "g",
+        aplicacoes: "2 a 3 aplicações a cada 7 a 10 dias"
+      },
+      antifungo_tiofanato_carbendazim: {
+        nome: "[ANTIFUNGO] Tiofanato-metílico / Carbendazim (Benzimidazol Sistêmico)",
+        dose: 1.5,
+        unidade: "g",
+        aplicacoes: "2 aplicações a cada 10 a 14 dias"
+      },
+      antifungo_kasugamicina: {
+        nome: "[BACTERICIDA] Kasugamicina / Estreptomicina Agrícola (Bacterioses)",
+        dose: 1.5,
+        unidade: "mL",
+        aplicacoes: "2 a 3 aplicações a cada 5 a 7 dias"
+      },
+      antifungo_biologico: {
+        nome: "[ANTIFUNGO BIOLÓGICO] Trichoderma harzianum / Bacillus subtilis (Biofungicida)",
+        dose: 3.0,
+        unidade: "mL",
+        aplicacoes: "2 a 3 aplicações a cada 7 dias"
+      },
+      antiacaro_abamectina: {
+        nome: "[ANTIÁCARO] Abamectina (Ácaro-rajado / Ácaro-branco / Ácaro-da-ferrugem)",
+        dose: 1.0,
+        unidade: "mL",
+        aplicacoes: "2 aplicações a cada 7 dias"
+      },
+      antiacaro_enxofre: {
+        nome: "[ANTIÁCARO / FUNGICIDA] Enxofre Molhável (Ácaros / Oídio)",
+        dose: 3.0,
+        unidade: "g",
+        aplicacoes: "2 a 3 aplicações a cada 7 dias (evitar calor > 30°C)"
+      },
+      antiacaro_propargito_fenpiroximato: {
+        nome: "[ANTIÁCARO] Propargito / Fenpiroximato / Acequinocila (Acaricida Específico)",
+        dose: 1.5,
+        unidade: "mL",
+        aplicacoes: "1 a 2 aplicações conforme monitoramento"
+      },
+      antiacaro_espirodiclofeno_hexythiazox: {
+        nome: "[ANTIÁCARO] Espirodiclofeno / Hexythiazox / Etoxazol (Ovicida / Larvicida de Ácaros)",
+        dose: 1.0,
+        unidade: "mL",
+        aplicacoes: "1 a 2 aplicações a cada 10 a 14 dias"
+      },
+      antiacaro_oleo_vegetal_mineral: {
+        nome: "[ANTIÁCARO / ANTIPRAGA] Óleo Mineral / Óleo Vegetal Emulsionável (Ácaros / Cochonilhas)",
+        dose: 5.0,
+        unidade: "mL",
+        aplicacoes: "2 a 3 aplicações a cada 7 dias"
+      },
+      antipraga_neem: {
+        nome: "[ANTIPRAGA] Óleo de Neem (Azadiractina — Sugadores e Mastigadores)",
+        dose: 5.0,
+        unidade: "mL",
+        aplicacoes: "3 aplicações a cada 5 dias"
+      },
+      antipraga_biologico: {
+        nome: "[ANTIPRAGA BIOLÓGICO] Beauveria bassiana / Metarhizium / Bacillus thuringiensis (Bt)",
+        dose: 2.0,
+        unidade: "g",
+        aplicacoes: "2 a 3 aplicações a cada 5 a 7 dias (aplicar no fim da tarde)"
+      },
+      antipraga_acaricida: {
+        nome: "[ANTIPRAGA / ACARICIDA] Spinosad / Espinetoram (Lagartas / Tripes / Mosca-minadora / Ácaros)",
+        dose: 1.0,
+        unidade: "mL",
+        aplicacoes: "2 aplicações a cada 7 dias"
+      },
+      antipraga_sistemico: {
+        nome: "[ANTIPRAGA SISTÊMICO] Imidacloprido / Tiametoxam / Acetamiprido (Pulgões / Mosca-branca / Cigarrinhas)",
+        dose: 1.0,
+        unidade: "mL",
+        aplicacoes: "1 a 2 aplicações conforme monitoramento da praga"
+      },
+      antipraga_piretroide: {
+        nome: "[ANTIPRAGA] Deltametrina / Lambda-cialotrina / Bifentrina (Piretroide de Choque)",
+        dose: 1.0,
+        unidade: "mL",
+        aplicacoes: "1 a 2 aplicações a cada 7 dias conforme infestação"
+      },
+      antipraga_clorantraniliprole_flubendiamida: {
+        nome: "[ANTIPRAGA] Clorantraniliprole / Indoxacarbe / Lufenuron (Lagartas / Brocas)",
+        dose: 1.0,
+        unidade: "mL",
+        aplicacoes: "1 a 2 aplicações a cada 7 a 10 dias"
+      },
+      antipraga_piriproxifeno_buprofezina: {
+        nome: "[ANTIPRAGA] Piriproxifeno / Buprofezina (Regulador de Crescimento — Mosca-branca / Cochonilhas)",
+        dose: 1.0,
+        unidade: "mL",
+        aplicacoes: "1 a 2 aplicações a cada 10 dias"
+      },
+      herbicida_glifosato: {
+        nome: "[HERBICIDA] Glifosato (Herbicida Sistêmico Não Seletivo)",
+        dose: 15.0,
+        unidade: "mL",
+        aplicacoes: "1 aplicação dirigida (evitar deriva na cultura)"
+      },
+      herbicida_glufosinato: {
+        nome: "[HERBICIDA] Glufosinato de Amônio (Herbicida de Contato/Sistêmico Curto)",
+        dose: 12.0,
+        unidade: "mL",
+        aplicacoes: "1 aplicação dirigida em pós-emergência"
+      },
+      herbicida_24d_atrazina: {
+        nome: "[HERBICIDA] 2,4-D / Atrazina (Herbicida Seletivo conforme Cultura)",
+        dose: 5.0,
+        unidade: "mL",
+        aplicacoes: "1 aplicação conforme seletividade da cultura"
+      },
+      herbicida_cletodim: {
+        nome: "[HERBICIDA] Cletodim (Graminicida Pós-Emergente)",
+        dose: 2.5,
+        unidade: "mL",
+        aplicacoes: "1 aplicação em pós-emergência de gramíneas"
+      }
+    };
 
-      // ANTIPRAGAS (INSETICIDAS E ACARICIDAS)
-      { id: "praga_oleo_neem", grupo: "ANTIPRAGA", nome: "Óleo de Neem (Azadiractina)", dose: "2–5 mL/L com espalhante adesivo (aplicar ao entardecer)", freq: "A cada 5–7 dias em infestação inicial", obs: "Repelente e regulador de crescimento para pulgões, mosca-branca, tripes e cochonilhas.", un: "mL", porL: 3, porHa: 3000 },
-      { id: "praga_beauveria_bt", grupo: "ANTIPRAGA BIOLÓGICO", nome: "Beauveria bassiana / Bacillus thuringiensis (Bt)", dose: "Conforme concentração do produto comercial", freq: "A cada 5–10 dias conforme monitoramento", obs: "Bt para lagartas; Beauveria para pragas sugadoras/coleópteros com boa umidade.", un: "mL", porL: 2, porHa: 2000 },
-      { id: "praga_abamectina_spinosad", grupo: "ANTIPRAGA / ACARICIDA", nome: "Abamectina / Spinosad (Acaricida / Inseticida)", dose: "Conforme bula registrada para ácaros, tripes ou lagartas", freq: "Conforme bula, respeitando carência e rotação", obs: "Indicado no manejo de ácaros, tripes, minadoras e lagartas.", un: "mL", porL: 1, porHa: 1000 },
-      { id: "praga_sistemico_neonicotinoide", grupo: "ANTIPRAGA SISTÊMICO", nome: "Imidacloprido / Tiametoxam (Inseticida Sistêmico)", dose: "Conforme bula registrada e legislação local", freq: "Conforme bula e nível de dano econômico", obs: "Indicado para pragas sugadoras como pulgões, cigarrinhas e mosca-branca.", un: "mL", porL: 1, porHa: 1000 },
-      { id: "praga_piretroide", grupo: "ANTIPRAGA", nome: "Lambda-cialotrina / Deltametrina (Inseticida de Choque)", dose: "Conforme bula registrada para o alvo e cultura", freq: "Conforme bula e rotação de modos de ação", obs: "Ação rápida de contato; monitorar inimigos naturais e resistência.", un: "mL", porL: 0.8, porHa: 800 },
+    const apiKeyInput = document.getElementById("apiKeyInput");
+    const salvarChaveBtn = document.getElementById("salvarChaveBtn");
+    const apagarChaveBtn = document.getElementById("apagarChaveBtn");
+    const statusChave = document.getElementById("statusChave");
+    const fotoInput = document.getElementById("fotoInput");
+    const contextoInput = document.getElementById("contextoInput");
+    const previewBox = document.getElementById("previewBox");
+    const previewImg = document.getElementById("previewImg");
+    const analisarBtn = document.getElementById("analisarBtn");
+    const limparBtn = document.getElementById("limparBtn");
+    const statusAnalise = document.getElementById("statusAnalise");
+    const erroBox = document.getElementById("erroBox");
+    const diagnosticoBox = document.getElementById("diagnosticoBox");
+    const selectInsumo = document.getElementById("selectInsumo");
+    const volumeCalda = document.getElementById("volumeCalda");
+    const resultadoCalda = document.getElementById("resultadoCalda");
 
-      // HERBICIDAS
-      { id: "herb_glifosato", grupo: "HERBICIDA", nome: "Glifosato (Herbicida Sistêmico Não Seletivo)", dose: "Conforme bula e estádio das plantas daninhas", freq: "Aplicação pontual, pré-plantio ou entrelinha protegida", obs: "Evitar totalmente a deriva sobre a cultura de interesse.", un: "mL", porL: 10, porHa: 3000 },
-      { id: "herb_glufosinato", grupo: "HERBICIDA", nome: "Glufosinato de Amônio (Herbicida de Contato/Sistêmico Curto)", dose: "Conforme bula e estádio das plantas daninhas", freq: "Aplicação dirigida conforme infestação", obs: "Usar proteção/direcionamento para não atingir a cultura.", un: "mL", porL: 10, porHa: 2500 },
-      { id: "herb_24d_atrazina", grupo: "HERBICIDA", nome: "2,4-D / Atrazina (Herbicida Seletivo conforme Cultura)", dose: "Conforme bula registrada para a cultura específica", freq: "Conforme janela de seletividade da cultura", obs: "Confirmar rigorosamente a seletividade da cultura e risco de deriva.", un: "mL", porL: 5, porHa: 2000 },
-      { id: "herb_cletodim", grupo: "HERBICIDA", nome: "Cletodim (Graminicida Pós-Emergente)", dose: "Conforme bula para controle de gramíneas", freq: "Pós-emergência inicial das gramíneas invasoras", obs: "Controle seletivo de plantas daninhas de folha estreita em dicotiledôneas.", un: "mL", porL: 5, porHa: 1000 },
+    let base64Imagem = null;
+    let mimeTypeImagem = null;
+    let selecionadoAutomaticamente = false;
 
-      // NITROGÊNIO (N) E NASA AGRO
-      { id: "n_ureia", grupo: "NITROGÊNIO", nome: "Ureia Agrícola (45% N)", dose: "20–60 kg N/ha (ou 2–4 g/L em calda leve/fertirrigação)", freq: "A cada 7–15 dias", obs: "Evitar excesso foliar em calor forte para não queimar bordas.", un: "g", porL: 3, porHa: 4000 },
-      { id: "n_nitrato_calcio", grupo: "NITROGÊNIO / CÁLCIO", nome: "Nitrato de Cálcio (15,5% N + 19% Ca)", dose: "1–3 g/L em fertirrigação ou 2–3 g/L foliar", freq: "Semanal ou conforme manejo", obs: "Fonte nítrica sem enxofre; ótimo para solos com excesso de S.", un: "g", porL: 2, porHa: 3000 },
-      { id: "n_nitrato_amonio", grupo: "NITROGÊNIO", nome: "Nitrato de Amônio (33% N)", dose: "Conforme balanço de N (15–50 kg N/ha)", freq: "Parcelado no ciclo", obs: "Disponibilização rápida de N nítrico e amoniacal.", un: "g", porL: 2, porHa: 3500 },
-      { id: "n_sulfato_amonio", grupo: "NITROGÊNIO / ENXOFRE", nome: "Sulfato de Amônio (21% N + 24% S)", dose: "Conforme necessidade de N e S", freq: "Parcelado na base/cobertura", obs: "Fornece N e S; evitar quando o enxofre já estiver elevado.", un: "g", porL: 2, porHa: 4000 },
-      { id: "nasa_humic_n", grupo: "NITROGÊNIO / NASA AGRO", nome: "NASA Agro - Humic N (13-07-07) + Ácidos Húmicos/Fúlvicos", dose: "2–5 L/ha (ou 1–3 mL/L em fertirrigação/drench/foliar)", freq: "A cada 7–14 dias", obs: "Organomineral líquido com ácidos húmicos, fúlvicos, carboxílicos e quelatos (Habo).", un: "mL", porL: 2, porHa: 3000 },
-      { id: "nasa_humic_nk", grupo: "NITROGÊNIO / POTÁSSIO / NASA AGRO", nome: "NASA Agro - Humic NK (13-02-12) + Ácidos Húmicos/Fúlvicos", dose: "2–5 L/ha (ou 1–3 mL/L em fertirrigação/foliar)", freq: "A cada 7–14 dias", obs: "Equilibra nitrogênio, potássio, ácidos orgânicos e quelatos (Habo).", un: "mL", porL: 2, porHa: 3000 },
-
-      // FÓSFORO (P) E NASA AGRO
-      { id: "p_map", grupo: "FÓSFORO", nome: "MAP Purificado (12% N + 61% P2O5)", dose: "0,5–2 g/L em fertirrigação", freq: "Semanal ou no enraizamento/florada", obs: "Alta solubilidade; atenção à mistura direta com cálcio concentrado.", un: "g", porL: 1.5, porHa: 2500 },
-      { id: "p_mkp", grupo: "FÓSFORO / POTÁSSIO", nome: "Fosfato Monopotássico - MKP (0% N + 52% P2O5 + 34% K2O)", dose: "0,5–2 g/L em fertirrigação ou foliar", freq: "A cada 7–14 dias", obs: "Fonte solúvel sem N e sem cloro.", un: "g", porL: 1.5, porHa: 2500 },
-      { id: "p_ssp", grupo: "FÓSFORO / ENXOFRE", nome: "Superfosfato Simples - SSP (18% P2O5 + 12% S)", dose: "Conforme análise de solo", freq: "Pré-plantio/sulco ou correção", obs: "Fornece fósforo, cálcio e enxofre.", un: "g", porL: 3, porHa: 15000 },
-      { id: "p_tsp", grupo: "FÓSFORO", nome: "Superfosfato Triplo - TSP (46% P2O5)", dose: "Conforme análise de solo", freq: "Pré-plantio/sulco ou correção", obs: "Alta concentração de P sem enxofre associado.", un: "g", porL: 2, porHa: 8000 },
-      { id: "p_acido_fosforico", grupo: "FÓSFORO", nome: "Ácido Fosfórico Agrícola (P2O5)", dose: "0,2–0,8 mL/L em fertirrigação / gotejo", freq: "Conforme demanda de P e pH", obs: "Fornece P solúvel e ajuda a reduzir o pH da solução.", un: "mL", porL: 0.5, porHa: 1500 },
-      { id: "nasa_humic_p", grupo: "FÓSFORO / NASA AGRO", nome: "NASA Agro - Humic P (07-13-07) + Ácidos Húmicos/Fúlvicos", dose: "2–5 L/ha (ou 1–3 mL/L em fertirrigação/drench)", freq: "A cada 7–14 dias", obs: "Organomineral líquido com foco em fósforo, raízes e complexação (Habo).", un: "mL", porL: 2, porHa: 3000 },
-
-      // POTÁSSIO (K) E NASA AGRO
-      { id: "k_kcl", grupo: "POTÁSSIO", nome: "Cloreto de Potássio - KCl (60% K2O)", dose: "Conforme exigência de K e CE", freq: "Parcelado no ciclo", obs: "Atenção à salinidade e ao cloro em solos arenosos e culturas sensíveis.", un: "g", porL: 2, porHa: 5000 },
-      { id: "k_nitrato_potassio", grupo: "POTÁSSIO / NITROGÊNIO", nome: "Nitrato de Potássio (13% N + 46% K2O)", dose: "1–3 g/L em fertirrigação ou 2–4 g/L foliar", freq: "Semanal ou no enchimento", obs: "Sem cloro e sem enxofre; excelente para fertirrigação.", un: "g", porL: 2.5, porHa: 4000 },
-      { id: "k_sulfato_potassio", grupo: "POTÁSSIO / ENXOFRE", nome: "Sulfato de Potássio (50% K2O + 18% S)", dose: "Conforme necessidade de K e tolerância a S", freq: "Parcelado conforme demanda", obs: "Sem cloro; fornece potássio e enxofre.", un: "g", porL: 2, porHa: 4000 },
-      { id: "nasa_humic_k", grupo: "POTÁSSIO / NASA AGRO", nome: "NASA Agro - Humic K (07-07-13) + Ácidos Húmicos/Fúlvicos", dose: "2–5 L/ha (ou 1–3 mL/L em fertirrigação/foliar)", freq: "A cada 7–14 dias", obs: "Organomineral líquido com ênfase em potássio e ácidos húmicos/fúlvicos (Habo).", un: "mL", porL: 2, porHa: 3000 },
-
-      // CÁLCIO (Ca), MAGNÉSIO (Mg) E ENXOFRE (S)
-      { id: "ca_nitrato_calcio", grupo: "CÁLCIO", nome: "Nitrato de Cálcio (19% Ca + 15,5% N)", dose: "1–3 g/L em fertirrigação ou 2–3 g/L foliar", freq: "Semanal ou conforme demanda", obs: "Essencial para parede celular, firmeza e prevenção de podridão apical.", un: "g", porL: 2.5, porHa: 3500 },
-      { id: "ca_cloreto_calcio", grupo: "CÁLCIO", nome: "Cloreto de Cálcio (27% Ca)", dose: "1–2 g/L foliar (cuidado com brotações sensíveis)", freq: "A cada 7–14 dias", obs: "Ação rápida no cálcio foliar; não misturar com sulfatos/fosfatos concentrados.", un: "g", porL: 1.5, porHa: 2000 },
-      { id: "ca_calcario_dolomitico", grupo: "CÁLCIO / MAGNÉSIO", nome: "Calcário Dolomítico (PRNT 80–95%, Ca + Mg)", dose: "Conforme cálculo de saturação por bases (V1% para V2%)", freq: "Correção de solo", obs: "Corrige acidez do solo elevando cálcio e magnésio.", un: "g", porL: 5, porHa: 150000 },
-      { id: "ca_calcario_calcitico", grupo: "CÁLCIO", nome: "Calcário Calcítico (Alto teor de Ca)", dose: "Conforme cálculo de saturação por bases (V1% para V2%)", freq: "Correção de solo", obs: "Indicado quando o foco principal é elevar cálcio e pH.", un: "g", porL: 5, porHa: 150000 },
-      { id: "mg_nitrato_magnesio", grupo: "MAGNÉSIO", nome: "Nitrato de Magnésio (9,5% Mg + 11% N)", dose: "1–2,5 g/L em fertirrigação ou foliar", freq: "Semanal ou a cada 10–14 dias", obs: "Solúvel e sem enxofre; corrige deficiência de Mg com rapidez.", un: "g", porL: 2, porHa: 3000 },
-      { id: "mg_sulfato_magnesio", grupo: "MAGNÉSIO / ENXOFRE", nome: "Sulfato de Magnésio (9% Mg + 13% S)", dose: "1–3 g/L foliar ou fertirrigação", freq: "A cada 7–14 dias", obs: "Fornece Mg e S; evitar quando houver excesso de enxofre.", un: "g", porL: 2, porHa: 3000 },
-      { id: "mg_oxido_magnesio", grupo: "MAGNÉSIO", nome: "Óxido de Magnésio Agrícola (MgO)", dose: "Conforme recomendação técnica / formulação", freq: "Conforme necessidade de Mg", obs: "Fonte concentrada de magnésio.", un: "g", porL: 2, porHa: 5000 },
-      { id: "s_gesso_agricola", grupo: "ENXOFRE / CÁLCIO", nome: "Gesso Agrícola (Sulfato de Cálcio - Ca + S)", dose: "Conforme análise de solo e CTC/saturação", freq: "Correção de perfil", obs: "Fornece Ca e S em profundidade sem alterar pH superficial.", un: "g", porL: 5, porHa: 80000 },
-
-      // MICRONUTRIENTES (B, Fe, Zn, Mn, Cu, Mo, Si) E NASA AGRO
-      { id: "b_acido_borico", grupo: "BORO", nome: "Ácido Bórico (17% B)", dose: "0,5–1,5 g/L foliar (cuidado com excesso em florada/brotos)", freq: "A cada 10–15 dias na pré-floração e pegamento", obs: "Crucial para tubo polínico, florada, frutos e meristemas.", un: "g", porL: 1, porHa: 1000 },
-      { id: "b_octaborato", grupo: "BORO", nome: "Octaborato de Sódio (20% B)", dose: "0,5–1,2 g/L foliar", freq: "A cada 10–15 dias", obs: "Boa solubilidade para aplicações foliares.", un: "g", porL: 0.8, porHa: 800 },
-      { id: "b_etanolamina", grupo: "BORO", nome: "Boro Complexado / Etanolamina", dose: "0,5–1,5 mL/L foliar", freq: "A cada 10–15 dias", obs: "Formulação líquida de fácil diluição.", un: "mL", porL: 1, porHa: 1000 },
-      { id: "fe_quelato_eddha", grupo: "FERRO", nome: "Ferro Quelato EDDHA (6% Fe)", dose: "0,5–2 g/L via solo/fertirrigação", freq: "A cada 10–20 dias até remissão", obs: "Estável em ampla faixa de pH; indicado para clorose férrica.", un: "g", porL: 1, porHa: 2000 },
-      { id: "fe_quelato_edta", grupo: "FERRO", nome: "Ferro Quelato EDTA (Fe)", dose: "0,5–1,5 g/L foliar ou fertirrigação", freq: "A cada 7–14 dias", obs: "Boa disponibilidade em faixas moderadas de pH.", un: "g", porL: 1, porHa: 1500 },
-      { id: "fe_sulfato_ferroso", grupo: "FERRO", nome: "Sulfato Ferroso (19–20% Fe)", dose: "0,5–1,5 g/L foliar ou via solo", freq: "A cada 7–14 dias", obs: "Fonte de ferro; verificar compatibilidade na calda.", un: "g", porL: 1, porHa: 2000 },
-      { id: "micro_zn_quelato", grupo: "ZINCO", nome: "Zinco Quelatado / Sulfato de Zinco (Zn)", dose: "0,5–2 g/L foliar ou fertirrigação", freq: "A cada 10–15 dias", obs: "Essencial para auxinas, brotação e expansão foliar.", un: "g", porL: 1, porHa: 1500 },
-      { id: "micro_mn_quelato", grupo: "MANGANÊS", nome: "Manganês Quelatado / Sulfato de Manganês (Mn)", dose: "0,5–2 g/L foliar", freq: "A cada 10–15 dias", obs: "Atua na fotossíntese e na ativação enzimática.", un: "g", porL: 1, porHa: 1500 },
-      { id: "micro_cu_quelato", grupo: "COBRE", nome: "Cobre Quelatado / Micronutriente Cu", dose: "0,3–1 g/L conforme rótulo e cultura", freq: "A cada 10–15 dias", obs: "Participa da lignificação, respiração e defesa da planta.", un: "g", porL: 0.6, porHa: 1000 },
-      { id: "micro_mo_molibdato", grupo: "MOLIBDÊNIO", nome: "Molibdênio (Molibdato de Sódio / Amônio)", dose: "0,1–0,3 g/L foliar ou mudas/sementes", freq: "1 a 2 aplicações por ciclo", obs: "Necessário para o metabolismo e aproveitamento do nitrogênio.", un: "g", porL: 0.2, porHa: 300 },
-      { id: "micro_silicio_potassio", grupo: "SILÍCIO / K", nome: "Silicato de Potássio (Si + K)", dose: "1–3 mL/L foliar ou fertirrigação", freq: "A cada 7–14 dias", obs: "Reforça parede celular e tolerância a estresses.", un: "mL", porL: 2, porHa: 3000 },
-      { id: "nasa_micros_habo", grupo: "NASA AGRO / MICROS", nome: "NASA Agro - 10 Macro/Micros Quelatados + Ácidos Húmicos/Fúlvicos (Habo)", dose: "1–3 mL/L (ou 2–4 L/ha)", freq: "A cada 7–14 dias", obs: "Fórmula com 20% húmicos, 20% fúlvicos, 18% carboxílicos e 10 quelatos com tecnologia Habo.", un: "mL", porL: 2, porHa: 3000 }
-    ];
-
-    let imgBase64 = "";
-    let imgMime = "image/jpeg";
-
-    function lerChave() {
-      return localStorage.getItem(STORAGE_CHAVE) || "";
+    function preencherListaInsumos() {
+      Object.entries(INSUMOS).forEach(([chave, item]) => {
+        const option = document.createElement("option");
+        option.value = chave;
+        option.textContent = item.nome;
+        selectInsumo.appendChild(option);
+      });
     }
 
-    function salvarChave() {
-      const k = document.getElementById("apiKey").value.trim();
-      if (!k) {
-        mostrarErro("Informe uma chave válida.");
+    function calcularCalda() {
+      const chave = selectInsumo.value;
+      const litros = parseFloat(volumeCalda.value);
+      const vol = !isNaN(litros) && litros > 0 ? litros : 20;
+
+      if (!chave || !INSUMOS[chave]) {
+        resultadoCalda.innerHTML = `
+          <div><strong>Volume de calda definido:</strong> ${vol} Litros</div>
+          <div style="margin-top:4px; color:#52606d;">Envie uma foto para seleção automática ou escolha um insumo na lista acima para calcular a quantidade e o número de aplicações.</div>
+        `;
         return;
       }
-      localStorage.setItem(STORAGE_CHAVE, k);
-      limparErro();
-      atualizarStatusChave();
-    }
 
-    function limparChave() {
-      localStorage.removeItem(STORAGE_CHAVE);
-      document.getElementById("apiKey").value = "";
-      atualizarStatusChave();
-    }
+      const item = INSUMOS[chave];
+      const quantidadeTotal = (item.dose * vol).toFixed(1);
+      const origemTexto = selecionadoAutomaticamente
+        ? `<div style="font-weight:700; color:#1b5e20; margin-bottom:6px;">🤖 Selecionado automaticamente pelo diagnóstico da foto</div>`
+        : `<div style="font-weight:600; color:#334e68; margin-bottom:6px;">✋ Selecionado manualmente</div>`;
 
-    function atualizarStatusChave() {
-      document.getElementById("statusChave").textContent = lerChave()
-        ? "Chave salva no navegador."
-        : "Nenhuma chave salva.";
+      resultadoCalda.innerHTML = `
+        ${origemTexto}
+        <div><strong>Insumo:</strong> ${item.nome}</div>
+        <div><strong>Dose por litro:</strong> ${item.dose} ${item.unidade}/L</div>
+        <div style="margin-top:6px;">
+          <strong>Quantidade para ${vol} L de calda:</strong>
+          <span class="dose-destaque">${quantidadeTotal} ${item.unidade}</span>
+        </div>
+        <div style="margin-top:4px;"><strong>Número / Frequência de aplicações:</strong> ${item.aplicacoes}</div>
+      `;
     }
 
     function mostrarErro(msg) {
-      const el = document.getElementById("erroDiag");
-      el.textContent = msg;
-      el.style.display = "block";
+      erroBox.textContent = `Falha na análise. ${msg}`;
+      erroBox.style.display = "block";
     }
 
-    function limparErro() {
-      const el = document.getElementById("erroDiag");
-      el.textContent = "";
-      el.style.display = "none";
+    function esconderErro() {
+      erroBox.style.display = "none";
+      erroBox.textContent = "";
     }
 
-    function carregarFoto(event) {
-      limparErro();
-      const arquivo = event.target.files?.[0];
+    function carregarChave() {
+      const salva = localStorage.getItem("agroapp_api_key");
+      if (salva) {
+        apiKeyInput.value = salva;
+        statusChave.textContent = "Chave salva no navegador.";
+      }
+    }
+
+    salvarChaveBtn.addEventListener("click", () => {
+      const chave = apiKeyInput.value.trim();
+      if (!chave) {
+        statusChave.textContent = "Insira uma chave válida.";
+        return;
+      }
+      localStorage.setItem("agroapp_api_key", chave);
+      statusChave.textContent = "Chave salva no navegador.";
+    });
+
+    apagarChaveBtn.addEventListener("click", () => {
+      localStorage.removeItem("agroapp_api_key");
+      apiKeyInput.value = "";
+      statusChave.textContent = "Chave removida.";
+    });
+
+    fotoInput.addEventListener("change", (event) => {
+      const arquivo = event.target.files[0];
       if (!arquivo) return;
 
-      imgMime = arquivo.type || "image/jpeg";
       const reader = new FileReader();
-      reader.onload = function (e) {
-        const url = e.target.result;
-        document.getElementById("previewImg").src = url;
-        document.getElementById("previewBox").style.display = "block";
-        imgBase64 = url.split(",")[1] || "";
-        document.getElementById("btnDiagnosticar").disabled = !imgBase64;
-        document.getElementById("statusDiag").textContent = "Imagem carregada.";
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        previewImg.src = dataUrl;
+        previewBox.style.display = "block";
+
+        const partes = dataUrl.split(",");
+        mimeTypeImagem = partes[0].match(/:(.*?);/)[1];
+        base64Imagem = partes[1];
+        analisarBtn.disabled = false;
+        esconderErro();
+        statusAnalise.textContent = "Imagem carregada.";
       };
       reader.readAsDataURL(arquivo);
-    }
+    });
 
-    function montarSelect(selecionado = "") {
-      const select = document.getElementById("selectInsumo");
-      select.innerHTML = '<option value="">-- Aguardando detecção automática ou escolha manual --</option>';
+    limparBtn.addEventListener("click", () => {
+      fotoInput.value = "";
+      contextoInput.value = "";
+      base64Imagem = null;
+      mimeTypeImagem = null;
+      previewBox.style.display = "none";
+      diagnosticoBox.style.display = "none";
+      esconderErro();
+      statusAnalise.textContent = "";
+      analisarBtn.disabled = true;
+      selectInsumo.value = "";
+      selecionadoAutomaticamente = false;
+      calcularCalda();
+    });
 
-      INSUMOS.forEach(item => {
-        const opt = document.createElement("option");
-        opt.value = item.id;
-        opt.textContent = `[${item.grupo}] ${item.nome}`;
-        select.appendChild(opt);
-      });
+    selectInsumo.addEventListener("change", () => {
+      selecionadoAutomaticamente = false;
+      calcularCalda();
+    });
 
-      if (selecionado) {
-        select.value = selecionado;
-      }
-      atualizarInsumo();
-    }
+    volumeCalda.addEventListener("input", calcularCalda);
 
-    function atualizarInsumo() {
-      const id = document.getElementById("selectInsumo").value;
-      const box = document.getElementById("boxInsumo");
-      const item = INSUMOS.find(i => i.id === id);
+    analisarBtn.addEventListener("click", async () => {
+      esconderErro();
+      diagnosticoBox.style.display = "none";
 
-      if (!item) {
-        box.style.display = "none";
-        return;
-      }
-
-      document.getElementById("insumoTitulo").textContent = `[${item.grupo}] ${item.nome}`;
-      document.getElementById("insumoDose").textContent = item.dose;
-      document.getElementById("insumoFreq").textContent = item.freq;
-      document.getElementById("insumoObs").textContent = item.obs;
-      box.style.display = "block";
-      calcularDose();
-    }
-
-    function calcularDose() {
-      const id = document.getElementById("selectInsumo").value;
-      const item = INSUMOS.find(i => i.id === id);
-      if (!item) return;
-
-      const litros = parseFloat(document.getElementById("caldaLitros").value) || 0;
-      const area = parseFloat(document.getElementById("areaM2").value) || 0;
-
-      const qtdCalda = litros * item.porL;
-      const qtdArea = (area / 10000) * item.porHa;
-
-      const fmt = (v, un) => {
-        if (un === "mL" && v >= 1000) return `${(v / 1000).toFixed(2)} L`;
-        if (un === "g" && v >= 1000) return `${(v / 1000).toFixed(2)} kg`;
-        return `${v.toFixed(1)} ${un}`;
-      };
-
-      document.getElementById("resultadoCalda").textContent =
-        `${fmt(qtdCalda, item.un)} (calda) | ${fmt(qtdArea, item.un)} (área)`;
-      document.getElementById("notaCalda").textContent =
-        `Estimativa orientativa: ${item.porL} ${item.un}/L e ${fmt(item.porHa, item.un)}/ha.`;
-    }
-
-    function escolherAutomaticamente(insumoId) {
-      const existe = INSUMOS.some(i => i.id === insumoId);
-      if (!existe) return false;
-      montarSelect(insumoId);
-      return true;
-    }
-
-    async function diagnosticar() {
-      limparErro();
-      const apiKey = lerChave();
+      const apiKey = apiKeyInput.value.trim() || localStorage.getItem("agroapp_api_key");
       if (!apiKey) {
-        mostrarErro("Salve sua chave da Gemini API primeiro.");
+        mostrarErro("Informe e salve sua Chave Gemini API primeiro.");
         return;
       }
-      if (!imgBase64) {
-        mostrarErro("Envie uma foto primeiro.");
+      if (!base64Imagem) {
+        mostrarErro("Selecione ou tire uma foto primeiro.");
         return;
       }
 
-      const btn = document.getElementById("btnDiagnosticar");
-      const status = document.getElementById("statusDiag");
-      btn.disabled = true;
-      status.textContent = "Analisando imagem e selecionando insumo...";
-
-      const contexto = document.getElementById("contextoInput").value.trim();
-      const opcoesId = INSUMOS.map(i => `${i.id} | ${i.grupo} | ${i.nome}`).join("\n");
+      const contexto = contextoInput.value.trim() || "não informado";
+      const volumeLitros = parseFloat(volumeCalda.value) > 0 ? parseFloat(volumeCalda.value) : 20;
+      const listaChaves = Object.keys(INSUMOS).join(", ");
 
       const prompt = `
-Analise a imagem agrícola${contexto ? ` (${contexto})` : ""} e retorne APENAS um JSON válido (sem crases):
-{
-  "cultura": "cultura identificada ou 'Não identificada'",
-  "tipo": "NUTRIENTE | FUNGO | BACTERIA | PRAGA | ERVA_DANINHA | SAUDAVEL",
-  "diagnostico": "diagnóstico principal",
-  "justificativa": "sintomas visuais e explicação técnica",
-  "conduta": "recomendação prática de manejo",
-  "insumo_id": "ID_EXATO_DA_LISTA"
-}
+Você é um agrônomo especialista em nutrição vegetal, fitopatologia, acarologia, entomologia e manejo de plantas daninhas.
+Contexto da amostra: ${contexto}.
+Volume de calda informado pelo usuário: ${volumeLitros} litros.
 
-Escolha obrigatoriamente "insumo_id" entre estes IDs:
-${opcoesId}
+Analise a imagem com precisão e responda em português:
+1. Diagnóstico provável (deficiência nutricional, doença fúngica/bacteriana, ácaro, praga/inseto ou planta daninha).
+2. Sintomas visuais observados.
+3. Recomendação de manejo, dose por litro, quantidade total para ${volumeLitros} L de calda e número/frequência de aplicações.
+
+Ao final da resposta, escreva OBRIGATORIAMENTE uma linha exata no formato:
+[INSUMO_CHAVE: chave_escolhida]
+
+Escolha APENAS uma chave exata desta lista:
+${listaChaves}
 `;
 
+      analisarBtn.disabled = true;
+      statusAnalise.textContent = `Analisando com ${MODELO_ATIVO}...`;
+
       try {
-        const resp = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODELO_ATIVO}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const resposta = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [
+              {
+                role: "user",
                 parts: [
                   { text: prompt },
-                  { inline_data: { mime_type: imgMime, data: imgBase64 } }
+                  {
+                    inline_data: {
+                      mime_type: mimeTypeImagem,
+                      data: base64Imagem
+                    }
+                  }
                 ]
-              }]
-            })
-          }
-        );
+              }
+            ]
+          })
+        });
 
-        const data = await resp.json();
-        if (!resp.ok) {
-          throw new Error(data?.error?.message || "Erro na API Gemini.");
+        const dados = await resposta.json();
+        if (!resposta.ok) {
+          throw new Error(dados.error?.message || "Erro na resposta da API Gemini.");
         }
 
-        const texto = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        const jsonLimpo = texto.replace(/```json|```/g, "").trim();
-        const res = JSON.parse(jsonLimpo);
+        const textoBruto =
+          dados.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("\n") || "";
 
-        document.getElementById("diagTipo").textContent = res.tipo || "DIAGNÓSTICO";
-        document.getElementById("diagTitulo").textContent = res.diagnostico || "Diagnóstico concluído";
-        document.getElementById("diagCultura").textContent = `Cultura: ${res.cultura || "Não identificada"}`;
-        document.getElementById("diagDetalhes").textContent = res.justificativa || "";
-        document.getElementById("diagConduta").textContent = res.conduta ? `Conduta: ${res.conduta}` : "";
-        document.getElementById("cardDiag").style.display = "block";
+        const match = textoBruto.match(/\[INSUMO_CHAVE:\s*([a-z0-9_]+)\]/i);
+        const textoExibido = textoBruto.replace(/\[INSUMO_CHAVE:\s*[a-z0-9_]+\]/gi, "").trim();
 
-        const ok = escolherAutomaticamente(res.insumo_id);
-        const escolhido = INSUMOS.find(i => i.id === res.insumo_id);
-        status.textContent = ok && escolhido
-          ? `Diagnóstico concluído. Insumo selecionado: ${escolhido.nome}.`
-          : "Diagnóstico concluído. Escolha o insumo na lista.";
+        diagnosticoBox.textContent = textoExibido;
+        diagnosticoBox.style.display = "block";
+
+        if (match && INSUMOS[match[1].toLowerCase()]) {
+          const chaveEscolhida = match[1].toLowerCase();
+          selectInsumo.value = chaveEscolhida;
+          selecionadoAutomaticamente = true;
+          calcularCalda();
+          statusAnalise.textContent = `Insumo selecionado automaticamente: ${INSUMOS[chaveEscolhida].nome}`;
+        } else {
+          selecionadoAutomaticamente = false;
+          calcularCalda();
+          statusAnalise.textContent = "Diagnóstico concluído. Selecione o insumo manualmente se necessário.";
+        }
       } catch (err) {
         mostrarErro(err.message);
-        status.textContent = "Falha na análise.";
+        statusAnalise.textContent = "Erro na análise.";
       } finally {
-        btn.disabled = false;
+        analisarBtn.disabled = false;
       }
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("apiKey").value = lerChave();
-      atualizarStatusChave();
-      montarSelect();
     });
+
+    preencherListaInsumos();
+    carregarChave();
+    calcularCalda();
   </script>
 </body>
 </html>
