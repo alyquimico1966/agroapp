@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AgroApp — Index Completo de Insumos e Seleção Automática</title>
+  <title>AgroApp — Index Completo (Calda Bordalesa, Antifungos, Antibactérias, Antipragas e Nutrientes)</title>
   <style>
     :root {
       --fundo: #f3f7f4;
@@ -200,7 +200,7 @@
 <body>
   <header>
     <h1>AgroApp — Diagnóstico e Lista Completa de Insumos</h1>
-    <p>Seleção automática do insumo a partir da imagem + lista única completa</p>
+    <p>Calda Bordalesa, Antifungos, Antibactérias, Antipragas, Herbicidas e Nutrientes em uma lista única</p>
   </header>
 
   <main>
@@ -300,78 +300,73 @@
     const STORAGE_CHAVE = "agroapp_gemini_key";
 
     const INSUMOS = [
-      // NITROGÊNIO (N)
-      { id: "n_ureia", grupo: "NITROGÊNIO", nome: "Ureia Agrícola (45% N)", dose: "20–60 kg N/ha (ou 2–4 g/L em calda leve/fertirrigação)", freq: "A cada 7–15 dias", obs: "Evitar excesso foliar em calor forte para não queimar bordas.", un: "g", porL: 3, porHa: 4000 },
-      { id: "n_nitrato_calcio", grupo: "NITROGÊNIO", nome: "Nitrato de Cálcio (15,5% N + 19% Ca)", dose: "1–3 g/L em fertirrigação ou 2–3 g/L foliar", freq: "Semanal ou conforme manejo", obs: "Fonte nítrica sem enxofre; ótimo para solos com excesso de S.", un: "g", porL: 2, porHa: 3000 },
-      { id: "n_nitrato_amonio", grupo: "NITROGÊNIO", nome: "Nitrato de Amônio (33% N)", dose: "Conforme balanço de N (15–50 kg N/ha)", freq: "Parcelado no ciclo", obs: "Disponibilização rápida de N nítrico e amoniacal.", un: "g", porL: 2, porHa: 3500 },
-      { id: "n_sulfato_amonio", grupo: "NITROGÊNIO", nome: "Sulfato de Amônio (21% N + 24% S)", dose: "Conforme necessidade de N e S", freq: "Parcelado na base/cobertura", obs: "Fornece N e S; evitar quando o enxofre já estiver elevado.", un: "g", porL: 2, porHa: 4000 },
-      { id: "nasa_humic_n", grupo: "NITROGÊNIO / NASA AGRO", nome: "NASA Agro - Humic N (13-07-07) + Ácidos Húmicos/Fúlvicos", dose: "2–5 L/ha (ou 1–3 mL/L em fertirrigação/drench/foliar)", freq: "A cada 7–14 dias", obs: "Organomineral líquido com ácidos húmicos, fúlvicos, carboxílicos e quelatos (Habo).", un: "mL", porL: 2, porHa: 3000 },
-      { id: "nasa_humic_nk", grupo: "NITROGÊNIO / NASA AGRO", nome: "NASA Agro - Humic NK (13-02-12) + Ácidos Húmicos/Fúlvicos", dose: "2–5 L/ha (ou 1–3 mL/L em fertirrigação/foliar)", freq: "A cada 7–14 dias", obs: "Equilibra nitrogênio, potássio, ácidos orgânicos e quelatos (Habo).", un: "mL", porL: 2, porHa: 3000 },
+      // CALDA BORDALESA, ANTIFUNGOS E ANTIBACTÉRIAS
+      { id: "calda_bordalesa", grupo: "CALDA BORDALESA / ANTIFUNGO / ANTIBACTÉRIA", nome: "Calda Bordalesa (Sulfato de Cobre + Cal Virgem/Hidratada)", dose: "Conforme concentração técnica (ex: 0,5% a 1% em calda; verificar pH neutro antes de aplicar)", freq: "Preventivo a cada 7–14 dias conforme pressão e cultura", obs: "Ação protetora contra fungos e bactérias; testar pH (próximo de 7) e evitar excesso em brotações sensíveis ou florada aberta.", un: "g", porL: 10, porHa: 5000 },
+      { id: "fung_oxicloreto_cobre", grupo: "ANTIFUNGO / ANTIBACTÉRIA", nome: "Oxicloreto / Hidróxido de Cobre (Fungicida e Bactericida Cúprico)", dose: "1,5–3 g/L (conforme bula e registro local)", freq: "Preventivo a cada 7–14 dias", obs: "Atua contra fungos causadores de manchas/míldios e bactérias fitopatogênicas.", un: "g", porL: 2, porHa: 2000 },
+      { id: "fung_mancozebe", grupo: "ANTIFUNGO", nome: "Mancozebe (Fungicida Protetor Multissítio)", dose: "2–3 g/L (conforme bula e cultura)", freq: "A cada 7–10 dias em condições úmidas", obs: "Protetor multissítio de amplo espectro contra doenças fúngicas foliares.", un: "g", porL: 2.5, porHa: 2500 },
+      { id: "fung_estrobilurina_triazol", grupo: "ANTIFUNGO", nome: "Azoxistrobina + Difenoconazol / Tebuconazol (Fungicida Sistêmico)", dose: "Conforme bula registrada para o alvo e cultura", freq: "Conforme bula; alternar princípios ativos", obs: "Rotacionar modos de ação para prevenir resistência fúngica.", un: "mL", porL: 1.5, porHa: 1000 },
+      { id: "fung_piraclostrobina", grupo: "ANTIFUNGO", nome: "Piraclostrobina / Fungicida Sistêmico e de Contato", dose: "Conforme bula registrada para a cultura", freq: "Conforme bula e monitoramento", obs: "Manejo de doenças fúngicas respeitando rotação de grupos químicos.", un: "mL", porL: 1.5, porHa: 1000 },
+      { id: "fung_enxofre", grupo: "ANTIFUNGO / ACARICIDA", nome: "Enxofre Fungicida / Acaricida (80–99%)", dose: "2–4 g/L (conforme bula e temperatura)", freq: "A cada 7–14 dias", obs: "Auxilia no controle de oídio e ácaros; evitar aplicar em temperaturas muito elevadas.", un: "g", porL: 2.5, porHa: 3000 },
+      { id: "bio_trichoderma_bacillus", grupo: "ANTIFUNGO / ANTIBACTÉRIA BIOLÓGICO", nome: "Trichoderma harzianum / Bacillus subtilis / Bacillus amyloliquefaciens", dose: "Conforme concentração do produto comercial (solo ou parte aérea)", freq: "A cada 7–15 dias conforme orientação do rótulo", obs: "Controle biológico preventivo contra fungos de solo/folha e supressão bacteriana.", un: "mL", porL: 2, porHa: 2000 },
 
-      // FÓSFORO (P)
+      // ANTIPRAGAS (INSETICIDAS E ACARICIDAS)
+      { id: "praga_oleo_neem", grupo: "ANTIPRAGA", nome: "Óleo de Neem (Azadiractina)", dose: "2–5 mL/L com espalhante adesivo (aplicar ao entardecer)", freq: "A cada 5–7 dias em infestação inicial", obs: "Repelente e regulador de crescimento para pulgões, mosca-branca, tripes e cochonilhas.", un: "mL", porL: 3, porHa: 3000 },
+      { id: "praga_beauveria_bt", grupo: "ANTIPRAGA BIOLÓGICO", nome: "Beauveria bassiana / Bacillus thuringiensis (Bt)", dose: "Conforme concentração do produto comercial", freq: "A cada 5–10 dias conforme monitoramento", obs: "Bt para lagartas; Beauveria para pragas sugadoras/coleópteros com boa umidade.", un: "mL", porL: 2, porHa: 2000 },
+      { id: "praga_abamectina_spinosad", grupo: "ANTIPRAGA / ACARICIDA", nome: "Abamectina / Spinosad (Acaricida / Inseticida)", dose: "Conforme bula registrada para ácaros, tripes ou lagartas", freq: "Conforme bula, respeitando carência e rotação", obs: "Indicado no manejo de ácaros, tripes, minadoras e lagartas.", un: "mL", porL: 1, porHa: 1000 },
+      { id: "praga_sistemico_neonicotinoide", grupo: "ANTIPRAGA SISTÊMICO", nome: "Imidacloprido / Tiametoxam (Inseticida Sistêmico)", dose: "Conforme bula registrada e legislação local", freq: "Conforme bula e nível de dano econômico", obs: "Indicado para pragas sugadoras como pulgões, cigarrinhas e mosca-branca.", un: "mL", porL: 1, porHa: 1000 },
+      { id: "praga_piretroide", grupo: "ANTIPRAGA", nome: "Lambda-cialotrina / Deltametrina (Inseticida de Choque)", dose: "Conforme bula registrada para o alvo e cultura", freq: "Conforme bula e rotação de modos de ação", obs: "Ação rápida de contato; monitorar inimigos naturais e resistência.", un: "mL", porL: 0.8, porHa: 800 },
+
+      // HERBICIDAS
+      { id: "herb_glifosato", grupo: "HERBICIDA", nome: "Glifosato (Herbicida Sistêmico Não Seletivo)", dose: "Conforme bula e estádio das plantas daninhas", freq: "Aplicação pontual, pré-plantio ou entrelinha protegida", obs: "Evitar totalmente a deriva sobre a cultura de interesse.", un: "mL", porL: 10, porHa: 3000 },
+      { id: "herb_glufosinato", grupo: "HERBICIDA", nome: "Glufosinato de Amônio (Herbicida de Contato/Sistêmico Curto)", dose: "Conforme bula e estádio das plantas daninhas", freq: "Aplicação dirigida conforme infestação", obs: "Usar proteção/direcionamento para não atingir a cultura.", un: "mL", porL: 10, porHa: 2500 },
+      { id: "herb_24d_atrazina", grupo: "HERBICIDA", nome: "2,4-D / Atrazina (Herbicida Seletivo conforme Cultura)", dose: "Conforme bula registrada para a cultura específica", freq: "Conforme janela de seletividade da cultura", obs: "Confirmar rigorosamente a seletividade da cultura e risco de deriva.", un: "mL", porL: 5, porHa: 2000 },
+      { id: "herb_cletodim", grupo: "HERBICIDA", nome: "Cletodim (Graminicida Pós-Emergente)", dose: "Conforme bula para controle de gramíneas", freq: "Pós-emergência inicial das gramíneas invasoras", obs: "Controle seletivo de plantas daninhas de folha estreita em dicotiledôneas.", un: "mL", porL: 5, porHa: 1000 },
+
+      // NITROGÊNIO (N) E NASA AGRO
+      { id: "n_ureia", grupo: "NITROGÊNIO", nome: "Ureia Agrícola (45% N)", dose: "20–60 kg N/ha (ou 2–4 g/L em calda leve/fertirrigação)", freq: "A cada 7–15 dias", obs: "Evitar excesso foliar em calor forte para não queimar bordas.", un: "g", porL: 3, porHa: 4000 },
+      { id: "n_nitrato_calcio", grupo: "NITROGÊNIO / CÁLCIO", nome: "Nitrato de Cálcio (15,5% N + 19% Ca)", dose: "1–3 g/L em fertirrigação ou 2–3 g/L foliar", freq: "Semanal ou conforme manejo", obs: "Fonte nítrica sem enxofre; ótimo para solos com excesso de S.", un: "g", porL: 2, porHa: 3000 },
+      { id: "n_nitrato_amonio", grupo: "NITROGÊNIO", nome: "Nitrato de Amônio (33% N)", dose: "Conforme balanço de N (15–50 kg N/ha)", freq: "Parcelado no ciclo", obs: "Disponibilização rápida de N nítrico e amoniacal.", un: "g", porL: 2, porHa: 3500 },
+      { id: "n_sulfato_amonio", grupo: "NITROGÊNIO / ENXOFRE", nome: "Sulfato de Amônio (21% N + 24% S)", dose: "Conforme necessidade de N e S", freq: "Parcelado na base/cobertura", obs: "Fornece N e S; evitar quando o enxofre já estiver elevado.", un: "g", porL: 2, porHa: 4000 },
+      { id: "nasa_humic_n", grupo: "NITROGÊNIO / NASA AGRO", nome: "NASA Agro - Humic N (13-07-07) + Ácidos Húmicos/Fúlvicos", dose: "2–5 L/ha (ou 1–3 mL/L em fertirrigação/drench/foliar)", freq: "A cada 7–14 dias", obs: "Organomineral líquido com ácidos húmicos, fúlvicos, carboxílicos e quelatos (Habo).", un: "mL", porL: 2, porHa: 3000 },
+      { id: "nasa_humic_nk", grupo: "NITROGÊNIO / POTÁSSIO / NASA AGRO", nome: "NASA Agro - Humic NK (13-02-12) + Ácidos Húmicos/Fúlvicos", dose: "2–5 L/ha (ou 1–3 mL/L em fertirrigação/foliar)", freq: "A cada 7–14 dias", obs: "Equilibra nitrogênio, potássio, ácidos orgânicos e quelatos (Habo).", un: "mL", porL: 2, porHa: 3000 },
+
+      // FÓSFORO (P) E NASA AGRO
       { id: "p_map", grupo: "FÓSFORO", nome: "MAP Purificado (12% N + 61% P2O5)", dose: "0,5–2 g/L em fertirrigação", freq: "Semanal ou no enraizamento/florada", obs: "Alta solubilidade; atenção à mistura direta com cálcio concentrado.", un: "g", porL: 1.5, porHa: 2500 },
-      { id: "p_mkp", grupo: "FÓSFORO", nome: "Fosfato Monopotássico - MKP (0% N + 52% P2O5 + 34% K2O)", dose: "0,5–2 g/L em fertirrigação ou foliar", freq: "A cada 7–14 dias", obs: "Fonte solúvel sem N e sem cloro.", un: "g", porL: 1.5, porHa: 2500 },
-      { id: "p_ssp", grupo: "FÓSFORO", nome: "Superfosfato Simples - SSP (18% P2O5 + 12% S)", dose: "Conforme análise de solo", freq: "Pré-plantio/sulco ou correção", obs: "Fornece fósforo, cálcio e enxofre.", un: "g", porL: 3, porHa: 15000 },
+      { id: "p_mkp", grupo: "FÓSFORO / POTÁSSIO", nome: "Fosfato Monopotássico - MKP (0% N + 52% P2O5 + 34% K2O)", dose: "0,5–2 g/L em fertirrigação ou foliar", freq: "A cada 7–14 dias", obs: "Fonte solúvel sem N e sem cloro.", un: "g", porL: 1.5, porHa: 2500 },
+      { id: "p_ssp", grupo: "FÓSFORO / ENXOFRE", nome: "Superfosfato Simples - SSP (18% P2O5 + 12% S)", dose: "Conforme análise de solo", freq: "Pré-plantio/sulco ou correção", obs: "Fornece fósforo, cálcio e enxofre.", un: "g", porL: 3, porHa: 15000 },
       { id: "p_tsp", grupo: "FÓSFORO", nome: "Superfosfato Triplo - TSP (46% P2O5)", dose: "Conforme análise de solo", freq: "Pré-plantio/sulco ou correção", obs: "Alta concentração de P sem enxofre associado.", un: "g", porL: 2, porHa: 8000 },
       { id: "p_acido_fosforico", grupo: "FÓSFORO", nome: "Ácido Fosfórico Agrícola (P2O5)", dose: "0,2–0,8 mL/L em fertirrigação / gotejo", freq: "Conforme demanda de P e pH", obs: "Fornece P solúvel e ajuda a reduzir o pH da solução.", un: "mL", porL: 0.5, porHa: 1500 },
       { id: "nasa_humic_p", grupo: "FÓSFORO / NASA AGRO", nome: "NASA Agro - Humic P (07-13-07) + Ácidos Húmicos/Fúlvicos", dose: "2–5 L/ha (ou 1–3 mL/L em fertirrigação/drench)", freq: "A cada 7–14 dias", obs: "Organomineral líquido com foco em fósforo, raízes e complexação (Habo).", un: "mL", porL: 2, porHa: 3000 },
 
-      // POTÁSSIO (K)
+      // POTÁSSIO (K) E NASA AGRO
       { id: "k_kcl", grupo: "POTÁSSIO", nome: "Cloreto de Potássio - KCl (60% K2O)", dose: "Conforme exigência de K e CE", freq: "Parcelado no ciclo", obs: "Atenção à salinidade e ao cloro em solos arenosos e culturas sensíveis.", un: "g", porL: 2, porHa: 5000 },
-      { id: "k_nitrato_potassio", grupo: "POTÁSSIO", nome: "Nitrato de Potássio (13% N + 46% K2O)", dose: "1–3 g/L em fertirrigação ou 2–4 g/L foliar", freq: "Semanal ou no enchimento", obs: "Sem cloro e sem enxofre; excelente para fertirrigação.", un: "g", porL: 2.5, porHa: 4000 },
-      { id: "k_sulfato_potassio", grupo: "POTÁSSIO", nome: "Sulfato de Potássio (50% K2O + 18% S)", dose: "Conforme necessidade de K e tolerância a S", freq: "Parcelado conforme demanda", obs: "Sem cloro; fornece potássio e enxofre.", un: "g", porL: 2, porHa: 4000 },
+      { id: "k_nitrato_potassio", grupo: "POTÁSSIO / NITROGÊNIO", nome: "Nitrato de Potássio (13% N + 46% K2O)", dose: "1–3 g/L em fertirrigação ou 2–4 g/L foliar", freq: "Semanal ou no enchimento", obs: "Sem cloro e sem enxofre; excelente para fertirrigação.", un: "g", porL: 2.5, porHa: 4000 },
+      { id: "k_sulfato_potassio", grupo: "POTÁSSIO / ENXOFRE", nome: "Sulfato de Potássio (50% K2O + 18% S)", dose: "Conforme necessidade de K e tolerância a S", freq: "Parcelado conforme demanda", obs: "Sem cloro; fornece potássio e enxofre.", un: "g", porL: 2, porHa: 4000 },
       { id: "nasa_humic_k", grupo: "POTÁSSIO / NASA AGRO", nome: "NASA Agro - Humic K (07-07-13) + Ácidos Húmicos/Fúlvicos", dose: "2–5 L/ha (ou 1–3 mL/L em fertirrigação/foliar)", freq: "A cada 7–14 dias", obs: "Organomineral líquido com ênfase em potássio e ácidos húmicos/fúlvicos (Habo).", un: "mL", porL: 2, porHa: 3000 },
 
-      // CÁLCIO (Ca)
+      // CÁLCIO (Ca), MAGNÉSIO (Mg) E ENXOFRE (S)
       { id: "ca_nitrato_calcio", grupo: "CÁLCIO", nome: "Nitrato de Cálcio (19% Ca + 15,5% N)", dose: "1–3 g/L em fertirrigação ou 2–3 g/L foliar", freq: "Semanal ou conforme demanda", obs: "Essencial para parede celular, firmeza e prevenção de podridão apical.", un: "g", porL: 2.5, porHa: 3500 },
       { id: "ca_cloreto_calcio", grupo: "CÁLCIO", nome: "Cloreto de Cálcio (27% Ca)", dose: "1–2 g/L foliar (cuidado com brotações sensíveis)", freq: "A cada 7–14 dias", obs: "Ação rápida no cálcio foliar; não misturar com sulfatos/fosfatos concentrados.", un: "g", porL: 1.5, porHa: 2000 },
-      { id: "ca_calcario_dolomitico", grupo: "CÁLCIO / MG", nome: "Calcário Dolomítico (PRNT 80–95%, Ca + Mg)", dose: "Conforme cálculo de saturação por bases (V1% para V2%)", freq: "Correção de solo", obs: "Corrige acidez do solo elevando cálcio e magnésio.", un: "g", porL: 5, porHa: 150000 },
+      { id: "ca_calcario_dolomitico", grupo: "CÁLCIO / MAGNÉSIO", nome: "Calcário Dolomítico (PRNT 80–95%, Ca + Mg)", dose: "Conforme cálculo de saturação por bases (V1% para V2%)", freq: "Correção de solo", obs: "Corrige acidez do solo elevando cálcio e magnésio.", un: "g", porL: 5, porHa: 150000 },
       { id: "ca_calcario_calcitico", grupo: "CÁLCIO", nome: "Calcário Calcítico (Alto teor de Ca)", dose: "Conforme cálculo de saturação por bases (V1% para V2%)", freq: "Correção de solo", obs: "Indicado quando o foco principal é elevar cálcio e pH.", un: "g", porL: 5, porHa: 150000 },
-
-      // MAGNÉSIO (Mg)
       { id: "mg_nitrato_magnesio", grupo: "MAGNÉSIO", nome: "Nitrato de Magnésio (9,5% Mg + 11% N)", dose: "1–2,5 g/L em fertirrigação ou foliar", freq: "Semanal ou a cada 10–14 dias", obs: "Solúvel e sem enxofre; corrige deficiência de Mg com rapidez.", un: "g", porL: 2, porHa: 3000 },
-      { id: "mg_sulfato_magnesio", grupo: "MAGNÉSIO", nome: "Sulfato de Magnésio (9% Mg + 13% S)", dose: "1–3 g/L foliar ou fertirrigação", freq: "A cada 7–14 dias", obs: "Fornece Mg e S; evitar quando houver excesso de enxofre.", un: "g", porL: 2, porHa: 3000 },
+      { id: "mg_sulfato_magnesio", grupo: "MAGNÉSIO / ENXOFRE", nome: "Sulfato de Magnésio (9% Mg + 13% S)", dose: "1–3 g/L foliar ou fertirrigação", freq: "A cada 7–14 dias", obs: "Fornece Mg e S; evitar quando houver excesso de enxofre.", un: "g", porL: 2, porHa: 3000 },
       { id: "mg_oxido_magnesio", grupo: "MAGNÉSIO", nome: "Óxido de Magnésio Agrícola (MgO)", dose: "Conforme recomendação técnica / formulação", freq: "Conforme necessidade de Mg", obs: "Fonte concentrada de magnésio.", un: "g", porL: 2, porHa: 5000 },
+      { id: "s_gesso_agricola", grupo: "ENXOFRE / CÁLCIO", nome: "Gesso Agrícola (Sulfato de Cálcio - Ca + S)", dose: "Conforme análise de solo e CTC/saturação", freq: "Correção de perfil", obs: "Fornece Ca e S em profundidade sem alterar pH superficial.", un: "g", porL: 5, porHa: 80000 },
 
-      // ENXOFRE (S)
-      { id: "s_gesso_agricola", grupo: "ENXOFRE", nome: "Gesso Agrícola (Sulfato de Cálcio - Ca + S)", dose: "Conforme análise de solo e CTC/saturação", freq: "Correção de perfil", obs: "Fornece Ca e S em profundidade sem alterar pH superficial.", un: "g", porL: 5, porHa: 80000 },
-      { id: "s_enxofre_elementar", grupo: "ENXOFRE", nome: "Enxofre Elementar (80–99% S)", dose: "Conforme dose técnica para solo ou pulverização", freq: "Conforme manejo de S", obs: "Fonte de enxofre com ação complementar sobre fungos e ácaros.", un: "g", porL: 2.5, porHa: 4000 },
-
-      // BORO (B)
+      // MICRONUTRIENTES (B, Fe, Zn, Mn, Cu, Mo, Si) E NASA AGRO
       { id: "b_acido_borico", grupo: "BORO", nome: "Ácido Bórico (17% B)", dose: "0,5–1,5 g/L foliar (cuidado com excesso em florada/brotos)", freq: "A cada 10–15 dias na pré-floração e pegamento", obs: "Crucial para tubo polínico, florada, frutos e meristemas.", un: "g", porL: 1, porHa: 1000 },
       { id: "b_octaborato", grupo: "BORO", nome: "Octaborato de Sódio (20% B)", dose: "0,5–1,2 g/L foliar", freq: "A cada 10–15 dias", obs: "Boa solubilidade para aplicações foliares.", un: "g", porL: 0.8, porHa: 800 },
       { id: "b_etanolamina", grupo: "BORO", nome: "Boro Complexado / Etanolamina", dose: "0,5–1,5 mL/L foliar", freq: "A cada 10–15 dias", obs: "Formulação líquida de fácil diluição.", un: "mL", porL: 1, porHa: 1000 },
-
-      // FERRO (Fe)
       { id: "fe_quelato_eddha", grupo: "FERRO", nome: "Ferro Quelato EDDHA (6% Fe)", dose: "0,5–2 g/L via solo/fertirrigação", freq: "A cada 10–20 dias até remissão", obs: "Estável em ampla faixa de pH; indicado para clorose férrica.", un: "g", porL: 1, porHa: 2000 },
       { id: "fe_quelato_edta", grupo: "FERRO", nome: "Ferro Quelato EDTA (Fe)", dose: "0,5–1,5 g/L foliar ou fertirrigação", freq: "A cada 7–14 dias", obs: "Boa disponibilidade em faixas moderadas de pH.", un: "g", porL: 1, porHa: 1500 },
       { id: "fe_sulfato_ferroso", grupo: "FERRO", nome: "Sulfato Ferroso (19–20% Fe)", dose: "0,5–1,5 g/L foliar ou via solo", freq: "A cada 7–14 dias", obs: "Fonte de ferro; verificar compatibilidade na calda.", un: "g", porL: 1, porHa: 2000 },
-
-      // OUTROS MICROS (Zn, Mn, Cu, Mo, Si) E NASA AGRO
       { id: "micro_zn_quelato", grupo: "ZINCO", nome: "Zinco Quelatado / Sulfato de Zinco (Zn)", dose: "0,5–2 g/L foliar ou fertirrigação", freq: "A cada 10–15 dias", obs: "Essencial para auxinas, brotação e expansão foliar.", un: "g", porL: 1, porHa: 1500 },
       { id: "micro_mn_quelato", grupo: "MANGANÊS", nome: "Manganês Quelatado / Sulfato de Manganês (Mn)", dose: "0,5–2 g/L foliar", freq: "A cada 10–15 dias", obs: "Atua na fotossíntese e na ativação enzimática.", un: "g", porL: 1, porHa: 1500 },
       { id: "micro_cu_quelato", grupo: "COBRE", nome: "Cobre Quelatado / Micronutriente Cu", dose: "0,3–1 g/L conforme rótulo e cultura", freq: "A cada 10–15 dias", obs: "Participa da lignificação, respiração e defesa da planta.", un: "g", porL: 0.6, porHa: 1000 },
       { id: "micro_mo_molibdato", grupo: "MOLIBDÊNIO", nome: "Molibdênio (Molibdato de Sódio / Amônio)", dose: "0,1–0,3 g/L foliar ou mudas/sementes", freq: "1 a 2 aplicações por ciclo", obs: "Necessário para o metabolismo e aproveitamento do nitrogênio.", un: "g", porL: 0.2, porHa: 300 },
       { id: "micro_silicio_potassio", grupo: "SILÍCIO / K", nome: "Silicato de Potássio (Si + K)", dose: "1–3 mL/L foliar ou fertirrigação", freq: "A cada 7–14 dias", obs: "Reforça parede celular e tolerância a estresses.", un: "mL", porL: 2, porHa: 3000 },
-      { id: "nasa_micros_habo", grupo: "NASA AGRO / MICROS", nome: "NASA Agro - 10 Macro/Micros Quelatados + Ácidos Húmicos/Fúlvicos (Habo)", dose: "1–3 mL/L (ou 2–4 L/ha)", freq: "A cada 7–14 dias", obs: "Fórmula com 20% húmicos, 20% fúlvicos, 18% carboxílicos e 10 quelatos com tecnologia Habo.", un: "mL", porL: 2, porHa: 3000 },
-
-      // ANTIFUNGOS / BACTERICIDAS
-      { id: "fung_cobre", grupo: "ANTIFUNGO / BACTERICIDA", nome: "Oxicloreto / Hidróxido de Cobre (Fungicida/Bactericida Cúprico)", dose: "1,5–3 g/L (conforme bula)", freq: "Preventivo a cada 7–14 dias", obs: "Protetor de contato contra míldios, manchas foliares e bacterioses.", un: "g", porL: 2, porHa: 2000 },
-      { id: "fung_mancozebe", grupo: "ANTIFUNGO", nome: "Mancozebe (Fungicida Protetor Multissítio)", dose: "2–3 g/L (conforme bula)", freq: "A cada 7–10 dias em períodos úmidos", obs: "Ação preventiva multissítio contra fungos foliares.", un: "g", porL: 2.5, porHa: 2500 },
-      { id: "fung_estrobilurina_triazol", grupo: "ANTIFUNGO", nome: "Azoxistrobina + Difenoconazol / Tebuconazol (Sistêmico)", dose: "Conforme bula registrada para o alvo e cultura", freq: "Conforme bula; alternar princípios ativos", obs: "Rotacionar mecanismos de ação para evitar resistência fúngica.", un: "mL", porL: 1.5, porHa: 1000 },
-      { id: "fung_biologico_trichoderma", grupo: "ANTIFUNGO BIOLÓGICO", nome: "Trichoderma harzianum / Bacillus subtilis (Biofungicida)", dose: "Conforme concentração do produto comercial", freq: "A cada 7–15 dias", obs: "Controle biológico preventivo contra patógenos de solo e folha.", un: "mL", porL: 2, porHa: 2000 },
-
-      // ANTIPRAGAS (INSETICIDAS E ACARICIDAS)
-      { id: "inset_oleo_neem", grupo: "ANTIPRAGA", nome: "Óleo de Neem (Azadiractina)", dose: "2–5 mL/L com espalhante adesivo (fim da tarde)", freq: "A cada 5–7 dias", obs: "Repelente e regulador para pulgões, mosca-branca e cochonilhas.", un: "mL", porL: 3, porHa: 3000 },
-      { id: "inset_beauveria_bt", grupo: "ANTIPRAGA BIOLÓGICO", nome: "Beauveria bassiana / Bacillus thuringiensis (Inseticida Biológico)", dose: "Conforme concentração do produto comercial", freq: "A cada 5–10 dias", obs: "Bt para lagartas; Beauveria para sugadores/coleópteros com boa umidade.", un: "mL", porL: 2, porHa: 2000 },
-      { id: "inset_abamectina_spinosad", grupo: "ANTIPRAGA / ACARICIDA", nome: "Abamectina / Spinosad (Acaricida / Inseticida)", dose: "Conforme bula para ácaros, tripes ou lagartas", freq: "Conforme bula, respeitando carência", obs: "Manejo de ácaros, tripes, minadoras e lagartas.", un: "mL", porL: 1, porHa: 1000 },
-      { id: "inset_sistemico_neonicotinoide", grupo: "ANTIPRAGA SISTÊMICO", nome: "Imidacloprido / Tiametoxam (Inseticida Sistêmico)", dose: "Conforme bula registrada e legislação local", freq: "Conforme bula e monitoramento", obs: "Indicado para pragas sugadoras (pulgões, cigarrinhas, mosca-branca).", un: "mL", porL: 1, porHa: 1000 },
-
-      // HERBICIDAS
-      { id: "herb_glifosato", grupo: "HERBICIDA", nome: "Glifosato (Herbicida Sistêmico Não Seletivo)", dose: "Conforme bula e estádio das plantas daninhas", freq: "Aplicação pontual ou entrelinha protegida", obs: "Evitar totalmente a deriva sobre a cultura de interesse.", un: "mL", porL: 10, porHa: 3000 },
-      { id: "herb_glufosinato", grupo: "HERBICIDA", nome: "Glufosinato de Amônio (Herbicida de Contato/Sistêmico Curto)", dose: "Conforme bula e estádio das invasoras", freq: "Aplicação dirigida conforme infestação", obs: "Usar proteção/direcionamento para não atingir a cultura.", un: "mL", porL: 10, porHa: 2500 },
-      { id: "herb_24d_atrazina", grupo: "HERBICIDA", nome: "2,4-D / Atrazina (Herbicida Seletivo conforme Cultura)", dose: "Conforme bula registrada para a cultura", freq: "Conforme janela de seletividade", obs: "Confirmar seletividade exata da cultura e risco de deriva.", un: "mL", porL: 5, porHa: 2000 },
-      { id: "herb_cletodim", grupo: "HERBICIDA", nome: "Cletodim (Graminicida Pós-Emergente)", dose: "Conforme bula para controle de gramíneas", freq: "Pós-emergência inicial", obs: "Controle seletivo de gramíneas invasoras em folha larga.", un: "mL", porL: 5, porHa: 1000 }
+      { id: "nasa_micros_habo", grupo: "NASA AGRO / MICROS", nome: "NASA Agro - 10 Macro/Micros Quelatados + Ácidos Húmicos/Fúlvicos (Habo)", dose: "1–3 mL/L (ou 2–4 L/ha)", freq: "A cada 7–14 dias", obs: "Fórmula com 20% húmicos, 20% fúlvicos, 18% carboxílicos e 10 quelatos com tecnologia Habo.", un: "mL", porL: 2, porHa: 3000 }
     ];
 
     let imgBase64 = "";
@@ -523,7 +518,7 @@
 Analise a imagem agrícola${contexto ? ` (${contexto})` : ""} e retorne APENAS um JSON válido (sem crases):
 {
   "cultura": "cultura identificada ou 'Não identificada'",
-  "tipo": "NUTRIENTE | FUNGO | PRAGA | ERVA_DANINHA | SAUDAVEL",
+  "tipo": "NUTRIENTE | FUNGO | BACTERIA | PRAGA | ERVA_DANINHA | SAUDAVEL",
   "diagnostico": "diagnóstico principal",
   "justificativa": "sintomas visuais e explicação técnica",
   "conduta": "recomendação prática de manejo",
